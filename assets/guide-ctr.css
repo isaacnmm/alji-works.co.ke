@@ -1,0 +1,240 @@
+/* Mobile & Desktop Affiliate CTR Enhancements */
+.pp-top-solution {
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.pp-top-solution a {
+  min-height: 44px;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.pp-top-solution a:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(171, 0, 26, 0.25);
+}
+.pp-bottom-verdict {
+  margin: 28px 0;
+  padding: 20px;
+  background: #f8fafc;
+  border: 2px solid #13566f;
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.pp-sticky-cta {
+  display: none;
+}
+@media (max-width: 768px) {
+  .pp-top-solution, .pp-bottom-verdict {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .pp-top-solution > div, .pp-bottom-verdict > div {
+    flex: none !important;
+    width: 100% !important;
+  }
+  .pp-top-solution a, .pp-bottom-verdict a {
+    width: 100% !important;
+    padding: 13px 16px !important;
+    font-size: 15.5px !important;
+  }
+  .pp-sticky-cta {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999;
+    background: #0b2430;
+    color: #fff;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    box-shadow: 0 -4px 18px rgba(0,0,0,0.24);
+    border-top: 2px solid #16a34a;
+    transform: translateY(0);
+  }
+  .pp-sticky-cta.is-visible {
+    transform: translateY(0);
+  }
+  body {
+    padding-bottom: 66px;
+  }
+}
+
+
+
+
+/* Mobile Sticky Bottom Amazon Product Bar (<= 768px) */
+@media (max-width: 768px) {
+  html body.pp-float-visible { padding-bottom: 72px !important; }
+  #pp-mobile-float {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 9999;
+    width: 100%;
+    max-width: 100vw;
+    box-sizing: border-box;
+    background: #0b2430;
+    color: #ffffff;
+    border-top: 2px solid #13566f;
+    border-radius: 12px 12px 0 0;
+    padding: 10px 36px calc(10px + env(safe-area-inset-bottom)) 14px;
+    box-shadow: 0 -4px 18px rgba(11, 36, 48, 0.28);
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  html body.pp-float-visible #pp-mobile-float { display: flex; }
+  #pp-mobile-float .pp-mf-info { min-width: 0; flex: 1 1 auto; text-align: left; }
+  #pp-mobile-float .pp-mf-title {
+    display: block; color: #ffffff; font-size: 13px; font-weight: 700; line-height: 1.25;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0 0 2px 0;
+  }
+  #pp-mobile-float .pp-mf-sub {
+    display: block; color: #cbd5e1; font-size: 11px; line-height: 1.2;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0;
+  }
+  #pp-mobile-float .pp-mf-cta {
+    flex: 0 0 auto; background: #13566f; color: #ffffff; padding: 8px 12px;
+    border-radius: 7px; font-size: 12px; font-weight: 700; white-space: nowrap; text-decoration: none;
+  }
+  #pp-mobile-float .pp-close-bar {
+    position: absolute; top: 6px; right: 8px; background: rgba(255,255,255,0.15);
+    color: #e2e8f0; border: none; width: 22px; height: 22px; border-radius: 50%;
+    font-size: 14px; line-height: 1; cursor: pointer; display: inline-flex;
+    align-items: center; justify-content: center; padding: 0;
+  }
+}
+@media (min-width: 769px) { #pp-mobile-float { display: none !important; } }
+
+/* Compact Breadcrumb Typography & Tight Mobile Hero/Card Spacing */
+html body nav.breadcrumb-nav,
+html body nav.breadcrumb-nav a,
+html body nav.breadcrumb-nav span {
+  font-size: 11.5px !important;
+  line-height: 1.3 !important;
+}
+html body nav.breadcrumb-nav {
+  margin: 0 0 6px 0 !important;
+}
+@media (max-width: 768px) {
+  html body .article-hero {
+    padding-top: 12px !important;
+    padding-bottom: 10px !important;
+  }
+  html body nav.breadcrumb-nav {
+    display: block !important;
+    max-width: 100% !important;
+    margin: 0 0 4px 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  html body nav.breadcrumb-nav,
+  html body nav.breadcrumb-nav a,
+  html body nav.breadcrumb-nav span {
+    display: inline !important;
+    font-size: 10.5px !important;
+    line-height: 1.2 !important;
+  }
+  html body .article-title {
+    margin-bottom: 6px !important;
+  }
+  html body .article-content > p:first-child {
+    margin-top: 0 !important;
+    margin-bottom: 10px !important;
+  }
+
+  /* Compact Inline Technician-Verified Option Box on Mobile */
+  html body .article-content .pp-top-solution {
+    margin: 14px 0 18px 0 !important;
+    padding: 11px 13px !important;
+    gap: 8px !important;
+    border-radius: 9px !important;
+  }
+  html body .article-content .pp-top-solution > div {
+    flex: 1 1 100% !important;
+  }
+  html body .article-content .pp-top-solution span:first-child {
+    font-size: 10px !important;
+    margin-bottom: 2px !important;
+  }
+  html body .article-content .pp-top-solution strong {
+    font-size: 14px !important;
+    line-height: 1.25 !important;
+    margin-bottom: 2px !important;
+  }
+  html body .article-content .pp-top-solution span:last-of-type {
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+    margin-bottom: 2px !important;
+  }
+  html body .article-content .pp-top-solution a {
+    width: 100% !important;
+    text-align: center !important;
+    padding: 9px 12px !important;
+    font-size: 13px !important;
+  }
+}
+
+/* Compact Desktop Hero Banner & Full-Width Title (pp-desktop-hero-tight) */
+@media (min-width: 769px) {
+  html body .article-hero {
+    padding-top: 18px !important;
+    padding-bottom: 16px !important;
+    margin-bottom: 0 !important;
+  }
+  html body .article-hero .container {
+    max-width: 1140px !important;
+  }
+  html body .article-hero .article-title {
+    max-width: 100% !important;
+    font-size: clamp(24px, 2.4vw, 31px) !important;
+    line-height: 1.22 !important;
+    margin-top: 4px !important;
+    margin-bottom: 6px !important;
+  }
+  html body .article-hero p,
+  html body .article-hero [data-nosnippet] {
+    margin-top: 4px !important;
+    margin-bottom: 0 !important;
+    font-size: 12px !important;
+  }
+  html body .article-layout {
+    padding-top: 20px !important;
+  }
+}
+
+/* Uniform Article Typography & Table Spacing */
+.article-content p { margin: 0 0 18px 0 !important; line-height: 1.7 !important; }
+.article-content h2 { margin: 40px 0 14px 0 !important; line-height: 1.25 !important; }
+.article-content h3 { margin: 26px 0 8px 0 !important; line-height: 1.3 !important; }
+.article-content ul, .article-content ol { margin: 0 0 20px 0 !important; padding-left: 24px !important; }
+.article-content li { margin-bottom: 10px !important; line-height: 1.65 !important; }
+.article-content table th, .article-content table td { padding: 11px 13px !important; border: 1px solid #cbd5e1 !important; }
+.article-content table thead tr { background: #0b2430 !important; color: #ffffff !important; }
+
+/* Force Two-Column Desktop Grid, Styled Tables & Readable Sidebar CTA */
+@media (min-width: 960px) {
+  .article-layout { display: grid !important; grid-template-columns: minmax(0, 1fr) 300px !important; gap: 36px !important; align-items: start !important; }
+  .article-sidebar { position: sticky !important; top: 88px !important; }
+}
+.sidebar-cta, .sidebar-cta h3, .sidebar-cta p, .sidebar-cta span { color: #ffffff !important; }
+.sidebar-cta p { opacity: 0.92 !important; }
+.article-content table { width: 100% !important; border-collapse: collapse !important; margin: 18px 0 !important; font-size: 14px !important; }
+.article-content table thead th { background: #0b2430 !important; color: #ffffff !important; font-weight: 700 !important; padding: 11px 13px !important; border: 1px solid #cbd5e1 !important; text-align: left !important; }
+.article-content table tbody td { padding: 11px 13px !important; border: 1px solid #cbd5e1 !important; color: #1e293b !important; }
+.article-content table tbody tr:nth-child(even) { background: #f8fafc !important; }
