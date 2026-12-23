@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MEP Equipment Shop Kenya | Buy Plumbing, Fire Safety &amp; HVAC Stock (KES) | Alji Works</title><meta name="description" content="Order in-stock Kenyan MEP equipment online with 2027 KES prices: Grundfos &amp; Pedrollo pumps, PN20 PPR pipes, EN671 fire hose reels, extinguishers &amp; inverter AC units. Call 0726 868 990."><link rel="canonical" href="https://aljiworks.co.ke/shop/"><link rel="stylesheet" href="/assets/style.css?v=3"><script type="application/ld+json">{"@context":"https://schema.org","@type":["LocalBusiness","Plumber","HVACBusiness"],"name":"Alji Works Ltd","url":"https://aljiworks.co.ke/","telephone":["+254726868990","+254717422100"],"email":"info@aljiworks.co.ke","address":{"@type":"PostalAddress","streetAddress":"Ruiru & Eastern Bypass Corridor","addressLocality":"Ruiru","addressRegion":"Kiambu County","addressCountry":"KE"},"areaServed":{"@type":"Country","name":"Kenya"},"priceRange":"KES"}</script>
+<style>
+.shop-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:18px 0}.tab-btn{padding:8px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#0b2430;font-weight:700;font-size:13.5px;cursor:pointer}.tab-btn.active{background:#13566f;color:#fff;border-color:#13566f}.shop-search{padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;min-width:240px}.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}.p-card{border:1px solid #cbd5e1;border-radius:12px;padding:16px;background:#fff;display:flex;flex-direction:column;justify-content:space-between}.p-cat{font-size:11px;font-weight:800;text-transform:uppercase;color:#0f766e;letter-spacing:.05em}.p-title{font-size:16px;font-weight:700;color:#0b2430;margin:4px 0 6px}.p-spec{font-size:13px;color:#475569;margin-bottom:10px;line-height:1.45}.p-price{font-size:17px;font-weight:800;color:#0b2430;margin-bottom:10px}.add-btn{width:100%;padding:9px;background:#13566f;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:13.5px;cursor:pointer}.add-btn:hover{background:#0b2430}.cart-box{position:sticky;top:74px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:18px}.cart-row{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:6px 0;border-bottom:1px solid #e2e8f0}
+</style></head><body><header class="site-header"><div class="hdr-in"><a href="/" class="brand"><span class="badge">AW</span><span><strong style="display:block;font-size:17px;color:#0b2430;line-height:1.1;">ALJI WORKS</strong><span style="display:block;font-size:10.5px;color:#64748b;font-weight:700;letter-spacing:.05em;">MEP CONTRACTING &amp; SUPPLY</span></span></a><nav class="nav"><a href="/plumbing-contractors-kenya/">Plumbing</a><a href="/fire-safety-systems-kenya/">Fire Safety</a><a href="/hvac-contractors-kenya/">HVAC</a><a href="/mep-equipment-supply-kenya/">Equipment Supply</a><a href="/shop/" style="color:#0f766e;font-weight:700;">Shop</a><a href="/projects/">Projects</a><a href="/contact/">Contact</a></nav><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><a href="tel:+254726868990" style="font-size:13.5px;font-weight:700;color:#0b2430;text-decoration:none;">&#128222; 0726 868 990 / 0717 422 100</a><a href="/contact/" class="btn-red">Request BOQ Quote</a></div></div></header>
+<section class="hero-page"><div class="container"><h1>MEP Equipment Shop Kenya &mdash; Stock-to-Site Prices (KES)</h1><p>Order certified Plumbing, Fire Safety, and HVAC stock for same-day Ruiru &amp; Nairobi dispatch or 24-hr nationwide delivery. Call 0726 868 990 / 0717 422 100.</p></div></section>
+<div class="layout"><main>
+<div class="callout"><strong>Fast Contractor &amp; Homeowner Ordering:</strong> Add items to your order list below and tap <strong>Send Order via WhatsApp</strong> for instant stock confirmation, M-Pesa/Invoice payment, and dispatch.</div>
+<div class="shop-bar">
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <button class="tab-btn active" onclick="filterCat('all',this)">All Stock (15)</button>
+    <button class="tab-btn" onclick="filterCat('plumbing',this)">Plumbing &amp; Pumps</button>
+    <button class="tab-btn" onclick="filterCat('fire',this)">Fire Safety</button>
+    <button class="tab-btn" onclick="filterCat('hvac',this)">HVAC &amp; Ducting</button>
+  </div>
+  <input class="shop-search" id="sBox" placeholder="Search pumps, PPR, hose reels, AC..." oninput="renderShop()">
+</div>
+<div class="prod-grid" id="pGrid"></div>
+</main><aside><div class="cart-box">
+  <h4 style="font-size:13px;text-transform:uppercase;color:#0b2430;margin-bottom:8px;">Your Site Order / BOQ Cart</h4>
+  <div id="cList" style="font-size:13.5px;color:#475569;margin-bottom:12px;">No items added yet. Click "+ Add to Order" on any product.</div>
+  <div style="display:flex;justify-content:space-between;font-weight:800;font-size:16px;color:#0b2430;padding:10px 0;border-top:2px solid #cbd5e1;"><span>Estimated Total:</span><span id="cTot">KES 0</span></div>
+  <button onclick="sendWa()" style="width:100%;padding:11px;background:#16a34a;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:14px;cursor:pointer;margin-bottom:8px;">Send Order via WhatsApp &rarr;</button>
+  <a href="tel:+254726868990" class="btn-teal" style="width:100%;text-align:center;font-size:13px;">Call Desk: 0726 868 990</a>
+</div></aside></div><footer>
+  <div class="container" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;align-items:start;">
+    <div style="background:#0b2430;color:#e2e8f0;padding:24px;border-radius:14px;">
+      <strong style="color:#fff;font-size:18px;display:block;margin-bottom:8px;">Alji Works Ltd</strong>
+      <p style="font-size:13.5px;line-height:1.6;color:#cbd5e1;margin-bottom:14px;">NCA-compliant Mechanical Building Contracting &amp; Stock-to-Site Equipment Supply: Plumbing, Fire Safety &amp; HVAC across Kenya.</p>
+      <a href="/contact/" style="display:inline-block;background:#13566f;color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13.5px;">Request BOQ Quote &rarr;</a>
+    </div>
+    <div>
+      <h4 style="font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0b2430;margin-bottom:12px;">MEP Divisions</h4>
+      <ul style="list-style:none;margin:0;padding:0;font-size:14px;line-height:2.1;">
+        <li><a href="/plumbing-contractors-kenya/" style="color:#334155;text-decoration:none;font-weight:500;">Commercial &amp; Residential Plumbing</a></li>
+        <li><a href="/fire-safety-systems-kenya/" style="color:#334155;text-decoration:none;font-weight:500;">Fire Safety &amp; Suppression</a></li>
+        <li><a href="/hvac-contractors-kenya/" style="color:#334155;text-decoration:none;font-weight:500;">HVAC &amp; Mechanical Ventilation</a></li>
+        <li><a href="/mep-equipment-supply-kenya/" style="color:#334155;text-decoration:none;font-weight:500;">Stock-to-Site Equipment Supply</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0b2430;margin-bottom:12px;">2027 Kenya Cost &amp; Spec Guides</h4>
+      <ul style="list-style:none;margin:0;padding:0;font-size:14px;line-height:2.1;">
+        <li><a href="/commercial-fire-fighting-cost-kenya/" style="color:#334155;text-decoration:none;font-weight:500;">Fire Fighting System Cost Kenya</a></li>
+        <li><a href="/vrf-air-conditioning-nairobi/" style="color:#334155;text-decoration:none;font-weight:500;">VRF Air Conditioning Cost Nairobi</a></li>
+        <li><a href="/booster-pump-sizing-kenya/" style="color:#334155;text-decoration:none;font-weight:500;">Booster Pump Sizing Guide Kenya</a></li>
+        <li><a href="/ppr-vs-hdpe-pipes-kenya/" style="color:#334155;text-decoration:none;font-weight:500;">PPR vs. HDPE Pipes in Kenya</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 style="font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0b2430;margin-bottom:12px;">Ruiru &amp; Nairobi Dispatch</h4>
+      <p style="font-size:14px;line-height:1.85;color:#334155;margin:0;">Ruiru &amp; Eastern Bypass Corridor, Kiambu<br>Tel: <a href="tel:+254726868990" style="color:#13566f;font-weight:700;text-decoration:none;">0726 868 990</a> / <a href="tel:+254717422100" style="color:#13566f;font-weight:700;text-decoration:none;">0717 422 100</a><br>Email: <strong>info@aljiworks.co.ke</strong><br>Coverage: All 47 Counties in Kenya</p>
+    </div>
+  </div>
+  <div class="container" style="margin-top:32px;padding-top:20px;border-top:1px solid #e2e8f0;text-align:center;font-size:13.5px;color:#475569;">
+    <p style="margin-bottom:10px;"><a href="/" style="color:#13566f;font-weight:600;margin:0 10px;">Home</a><a href="/plumbing-contractors-kenya/" style="color:#13566f;font-weight:600;margin:0 10px;">Plumbing</a><a href="/fire-safety-systems-kenya/" style="color:#13566f;font-weight:600;margin:0 10px;">Fire Safety</a><a href="/hvac-contractors-kenya/" style="color:#13566f;font-weight:600;margin:0 10px;">HVAC</a><a href="/mep-equipment-supply-kenya/" style="color:#13566f;font-weight:600;margin:0 10px;">Equipment Supply</a><a href="/shop/" style="color:#13566f;font-weight:600;margin:0 10px;">Shop</a><a href="/projects/" style="color:#13566f;font-weight:600;margin:0 10px;">Projects</a><a href="/contact/" style="color:#13566f;font-weight:600;margin:0 10px;">Contact</a></p>
+    <p style="font-size:12.5px;color:#64748b;">&copy; 2027 Alji Works Ltd. All Rights Reserved. &bull; NCA-Compliant Mechanical Contracting (KEBS, EN671, NFPA &amp; ASHRAE)</p>
+  </div>
+</footer><a class="wa-float" href="https://wa.me/254726868990?text=Hello%20Alji%20Works%2C%20I%20would%20like%20an%20MEP%20BOQ%20quote." target="_blank" rel="noopener">WhatsApp Quote: 0726 868 990</a></body></html>
+<script>
+const PRODS=[
+{id:1,cat:'plumbing',name:'Grundfos Scala2 3-45 Booster Pump',spec:'All-in-one constant pressure variable speed booster (up to 3 floors)',price:88500},
+{id:2,cat:'plumbing',name:'Pedrollo PKm 60 Peripheral Pump (0.5HP)',spec:'100% copper winding clean water transfer pump, 240V',price:14500},
+{id:3,cat:'plumbing',name:'Twin Variable-Speed Booster Set (1.5HP)',spec:'Duty/assist stainless multi-stage pumps + 100L vessel & panel',price:245000},
+{id:4,cat:'plumbing',name:'KEBS PN20 PPR Pipe 25mm (4m Length)',spec:'Heavy-duty hot & cold water riser pipe, ISO 15874 certified',price:680},
+{id:5,cat:'plumbing',name:'KEBS PN20 PPR Pipe 32mm (4m Length)',spec:'Main vertical riser & booster discharge PPR pipe, 4 meters',price:1120},
+{id:6,cat:'plumbing',name:'PE100 HDPE Pipe 32mm PN12.5 (100m Roll)',spec:'UV-stabilized underground water main & borehole pipe roll',price:16500},
+{id:7,cat:'plumbing',name:'200L Pressurized Solar Water Heater',spec:'Evacuated-tube collector, 3kW backup element & stand',price:128000},
+{id:8,cat:'fire',name:'EN671 Swing Fire Hose Reel Set (30m)',spec:'19mm x 30m braided rubber hose, jet/spray nozzle & gate valve',price:42500},
+{id:9,cat:'fire',name:'Powder-Coated Fire Hose Reel Cabinet',spec:'Heavy-gauge red steel recessed/surface cabinet with lock',price:14500},
+{id:10,cat:'fire',name:'9kg ABC Dry Powder Fire Extinguisher',spec:'KEBS certified, pressure gauge, wall bracket & service tag',price:6800},
+{id:11,cat:'fire',name:'5kg CO2 Fire Extinguisher (Server/Electrical)',spec:'Seamless alloy cylinder with swivel horn for electrical fires',price:13500},
+{id:12,cat:'fire',name:'Addressable Fire Alarm Kit (2-Loop + 8 Detectors)',spec:'EN54 panel, 6 optical smoke, 2 heat detectors, call point & sounder',price:148000},
+{id:13,cat:'hvac',name:'12,000 BTU (1 Ton) Inverter High-Wall Split AC',spec:'R32 eco-refrigerant, energy-saving DC inverter + 3m copper kit',price:68000},
+{id:14,cat:'hvac',name:'18,000 BTU (1.5 Ton) Inverter Split AC',spec:'Ideal for boardrooms, clinics & apartments, low-noise indoor unit',price:89000},
+{id:15,cat:'hvac',name:'36,000 BTU (3 Ton) 4-Way Ceiling Cassette AC',spec:'Commercial inverter cassette with wired controller & drain pump',price:195000}
+];
+let curCat='all',cart={};
+function filterCat(c,el){curCat=c;document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderShop();}
+function renderShop(){const q=document.getElementById('sBox').value.toLowerCase();const list=PRODS.filter(p=>(curCat==='all'||p.cat===curCat)&&(p.name.toLowerCase().includes(q)||p.spec.toLowerCase().includes(q)));document.getElementById('pGrid').innerHTML=list.map(p=><div class="p-card"><div><span class="p-cat"></span><div class="p-title"></div><div class="p-spec"></div></div><div><div class="p-price">KES </div><button class="add-btn" onclick="addCart()">+ Add to Order</button></div></div>).join('');}
+function addCart(id){cart[id]=(cart[id]||0)+1;renderCart();}
+function chgQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];renderCart();}
+function renderCart(){const ids=Object.keys(cart);let tot=0;if(!ids.length){document.getElementById('cList').innerHTML='No items added yet. Click "+ Add to Order" on any product.';document.getElementById('cTot').innerText='KES 0';return;}document.getElementById('cList').innerHTML=ids.map(id=>{const p=PRODS.find(x=>x.id==id),sub=p.price*cart[id];tot+=sub;return <div class="cart-row"><div style="max-width:155px;"><strong></strong><br>KES </div><div><button onclick="chgQty(,-1)" style="padding:2px 7px;">-</button>  <button onclick="chgQty(,1)" style="padding:2px 7px;">+</button></div></div>;}).join('');document.getElementById('cTot').innerText='KES '+tot.toLocaleString();}
+function sendWa(){const ids=Object.keys(cart);if(!ids.length){alert('Add at least one item to your order list first.');return;}let tot=0,lines=['Hello Alji Works, I want to order from your MEP Shop:'];ids.forEach(id=>{const p=PRODS.find(x=>x.id==id),sub=p.price*cart[id];tot+=sub;lines.push('- '+cart[id]+'x '+p.name+' (KES '+sub.toLocaleString()+')');});lines.push('Total: KES '+tot.toLocaleString());window.open('https://wa.me/254726868990?text='+encodeURIComponent(lines.join('\n')),'_blank');}
+renderShop();
+</script></body></html>
