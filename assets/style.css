@@ -29,3 +29,4 @@ main{min-width:0}
   .btn-red,.btn-teal,.v-btn,.add-btn,.spec-btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
   .wa-float{right:12px!important;bottom:14px!important;padding:10px 14px!important;font-size:13px!important}
 }
+footer{padding-bottom:76px!important}
