@@ -30,13 +30,13 @@
     <button onclick="chkPos()" style="width:100%;padding:11px;background:#13566f;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:14.5px;cursor:pointer;">Unlock Counter POS &rarr;</button>
   </div>
 </div>
-<script>
+</div><script>
 const POS_USER='admin',POS_PASS='alji2027';
-if(sessionStorage.getItem('aw_pos_ok')==='1')document.getElementById('posAuth').style.display='none';
-function chkPos(){if(document.getElementById('uIn').value.trim()===POS_USER&&document.getElementById('pIn').value===POS_PASS){sessionStorage.setItem('aw_pos_ok','1');document.getElementById('posAuth').style.display='none';}else{document.getElementById('authErr').innerText='Invalid username or password.';}}
+if(sessionStorage.getItem('aw_pos_ok')==='1'){document.getElementById('posAuth').style.display='none';document.getElementById('posMain').style.display='block';}
+function chkPos(){if(document.getElementById('uIn').value.trim()===POS_USER&&document.getElementById('pIn').value===POS_PASS){sessionStorage.setItem('aw_pos_ok','1');document.getElementById('posAuth').style.display='none';document.getElementById('posMain').style.display='block';}else{document.getElementById('authErr').innerText='Invalid username or password.';}}
 function lockPos(){sessionStorage.removeItem('aw_pos_ok');location.reload();}
 </script>
-<div class="top no-print"><div><strong>AW ALJI WORKS POS</strong> &bull; Ruiru &amp; Eastern Bypass Counter &bull; 0726 868 990 / 0726 011 220</div><div style="display:flex;gap:14px;"><a href="/">Website</a><a href="/shop/">Online Shop</a><a href="#salesLog" onclick="showLog()">Daily Sales Log (<span id="logCnt">0</span>)</a><a href="#" onclick="lockPos()" style="color:#fca5a5;">Lock POS</a></div></div>
+<div id="posMain" style="display:none;"><div class="top no-print"><div><strong>AW ALJI WORKS POS</strong> &bull; Ruiru &amp; Eastern Bypass Counter &bull; 0726 868 990 / 0726 011 220</div><div style="display:flex;gap:14px;"><a href="/">Website</a><a href="/shop/">Online Shop</a><a href="#salesLog" onclick="showLog()">Daily Sales Log (<span id="logCnt">0</span>)</a><a href="#" onclick="lockPos()" style="color:#fca5a5;">Lock POS</a></div></div>
 <div class="wrap">
   <div class="box no-print">
     <div class="cats">
@@ -91,7 +91,7 @@ function lockPos(){sessionStorage.removeItem('aw_pos_ok');location.reload();}
     </div>
   </div>
 </div>
-<script>
+</div><script>
 const ITEMS=[
 {c:'pumps',b:'DAYLIFF',n:'Dayliff DSD Borehole Pump 1.2HP',p:62000},{c:'pumps',b:'DAYLIFF',n:'Dayliff DSD Borehole Pump 2.0HP',p:84500},
 {c:'pumps',b:'PEDROLLO',n:'Pedrollo PKm 60 Pump 0.5HP',p:28500},{c:'pumps',b:'PEDROLLO',n:'Pedrollo PKm 80 Pump 1.0HP',p:38000},
