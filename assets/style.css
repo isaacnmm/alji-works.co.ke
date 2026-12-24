@@ -30,3 +30,4 @@ main{min-width:0}
   .wa-float{right:12px!important;bottom:14px!important;padding:10px 14px!important;font-size:13px!important}
 }
 footer{padding-bottom:76px!important}
+@media(min-width:861px){.hdr-in{flex-wrap:nowrap!important;gap:12px!important}.site-header .nav{gap:13px!important;font-size:13.5px!important}.hdr-in a[href^='tel:']{white-space:nowrap;font-size:13px!important}.hdr-in .btn-red{white-space:nowrap;padding:8px 13px!important;font-size:13px!important}}
