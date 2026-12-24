@@ -15,6 +15,16 @@
 .in-sm{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13.5px;margin-bottom:8px}
 .btn{padding:10px 14px;border:none;border-radius:8px;font-weight:700;font-size:13.5px;cursor:pointer;color:#fff}
 @media print{.no-print{display:none!important}body{background:#fff}.wrap{display:block;padding:0}.box{border:none;padding:0}}
+.doc-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #0b2430;padding-bottom:12px;margin-bottom:12px;gap:12px}
+.doc-badge{background:#13566f;color:#fff;font-weight:900;font-size:16px;padding:8px 11px;border-radius:8px;display:inline-block}
+.doc-type{font-size:20px;font-weight:900;color:#13566f;letter-spacing:.04em;text-align:right}
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin-bottom:12px;font-size:12.5px}
+.inv-tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:12px}
+.inv-tbl th{background:#0b2430;color:#fff;padding:7px 8px;text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em}
+.inv-tbl td{padding:7px 8px;border-bottom:1px solid #e2e8f0}
+.inv-tbl th.r,.inv-tbl td.r{text-align:right}
+.doc-foot{margin-top:16px;padding-top:12px;border-top:1px solid #cbd5e1;font-size:11.5px;color:#475569;display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
+@media print{@page{margin:12mm}.doc-grid,.inv-tbl th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
 <div id="posAuth" style="position:fixed;inset:0;background:#0b2430;display:flex;align-items:center;justify-content:center;padding:20px;z-index:999;">
   <div style="background:#fff;border-radius:14px;padding:28px;max-width:360px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.35);">
@@ -55,43 +65,68 @@ function lockPos(){sessionStorage.removeItem('aw_pos_ok');location.reload();}
     </div>
     <div class="grid" id="pGrid"></div>
   </div>
-  <div class="box" id="receiptArea">
-    <div style="text-align:center;border-bottom:1px dashed #94a3b8;padding-bottom:10px;margin-bottom:10px;">
-      <strong style="font-size:17px;color:#0b2430;">ALJI WORKS LTD</strong><br>
-      <span style="font-size:12px;color:#475569;">Mechanical Building Services Contracting &amp; Products<br>Ruiru &amp; Eastern Bypass &bull; Tel: 0726 868 990 / 0726 011 220 &bull; info@aljiworks.co.ke</span><br>
-      <span id="rcpMeta" style="font-size:11.5px;color:#64748b;font-weight:700;"></span>
+    <div class="box" id="receiptArea">
+    <div class="no-print" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px;">
+      <select class="in-sm" id="docType" onchange="drawTicket()"><option value="QUOTATION">QUOTATION</option><option value="PROFORMA INVOICE">PROFORMA INVOICE</option><option value="TAX INVOICE">TAX INVOICE</option><option value="CASH RECEIPT" selected>CASH RECEIPT</option><option value="DELIVERY NOTE">DELIVERY NOTE</option></select>
+      <input class="in-sm" id="kraPin" placeholder="Company KRA PIN (Optional)" oninput="drawTicket()">
+      <input class="in-sm" id="custPin" placeholder="Client KRA PIN / LPO #" oninput="drawTicket()">
     </div>
-    <div class="no-print" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-      <input class="in-sm" id="custName" placeholder="Customer / Site Name">
-      <input class="in-sm" id="custPhone" placeholder="Customer Phone (e.g. 0722...)">
+    <div class="no-print" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px;">
+      <input class="in-sm" id="custName" placeholder="Client / Company Name" oninput="drawTicket()">
+      <input class="in-sm" id="custPhone" placeholder="Client Phone (e.g. 0722...)" oninput="drawTicket()">
+      <input class="in-sm" id="custSite" placeholder="Site / Delivery Location (e.g. Ruiru)" oninput="drawTicket()" style="grid-column:span 2;">
     </div>
-    <div id="tItems" style="min-height:110px;margin-bottom:10px;font-size:13px;color:#475569;">Tap any product on the left to add to receipt.</div>
+    <div class="doc-head">
+      <div style="display:flex;gap:10px;align-items:flex-start;">
+        <span class="doc-badge">AW</span>
+        <div>
+          <strong style="font-size:17px;color:#0b2430;display:block;line-height:1.1;">ALJI WORKS LTD</strong>
+          <span style="font-size:11.5px;color:#475569;display:block;margin-top:3px;">Mechanical Building Services Contracting &amp; Products<br>Plumbing &bull; Fire Safety &bull; HVAC &bull; Stock-to-Site Supply<br>Ruiru &amp; Eastern Bypass, Kiambu &bull; Tel: 0726 868 990 / 0726 011 220<br>Web: https://aljiworks.co.ke &bull; Email: info@aljiworks.co.ke</span>
+          <span id="coPinOut" style="font-size:11px;font-weight:700;color:#0b2430;"></span>
+        </div>
+      </div>
+      <div>
+        <div class="doc-type" id="docTitleOut">CASH RECEIPT</div>
+        <div id="rcpMeta" style="font-size:11.5px;color:#475569;text-align:right;margin-top:4px;line-height:1.5;"></div>
+      </div>
+    </div>
+    <div class="doc-grid">
+      <div><strong style="color:#0b2430;display:block;margin-bottom:2px;">BILL TO / CLIENT DETAILS:</strong><span id="billToOut">Walk-in Customer</span></div>
+      <div style="text-align:right;"><strong style="color:#0b2430;display:block;margin-bottom:2px;">DISPATCH &amp; TERMS:</strong><span id="termsOut">Payment: M-Pesa / Bank / Cash<br>Validity: 14 Days (Excl. VAT unless stated)</span></div>
+    </div>
+    <div id="tItems" style="min-height:90px;margin-bottom:10px;font-size:13px;color:#475569;">Tap any product on the left to add to document.</div>
     <div class="no-print" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
       <select class="in-sm" id="vatMode" onchange="calcTot()"><option value="0">Prices Excl. VAT (0%)</option><option value="0.16">Add 16% KRA VAT</option></select>
       <input class="in-sm" id="discIn" type="number" value="0" min="0" placeholder="Discount (KES)" oninput="calcTot()">
     </div>
-    <div style="font-size:13.5px;line-height:1.7;border-top:1px solid #cbd5e1;padding-top:8px;">
-      <div style="display:flex;justify-content:space-between;"><span>Subtotal:</span><strong id="sSub">KES 0</strong></div>
-      <div style="display:flex;justify-content:space-between;"><span>Discount:</span><span id="sDisc">KES 0</span></div>
-      <div style="display:flex;justify-content:space-between;"><span>VAT (16%):</span><span id="sVat">KES 0</span></div>
-      <div style="display:flex;justify-content:space-between;font-size:18px;color:#0b2430;border-top:2px solid #0b2430;margin-top:4px;padding-top:4px;"><strong>GRAND TOTAL:</strong><strong id="sGrand">KES 0</strong></div>
+    <div style="display:flex;justify-content:flex-end;">
+      <div style="width:260px;font-size:13px;line-height:1.75;">
+        <div style="display:flex;justify-content:space-between;"><span>Subtotal:</span><strong id="sSub">KES 0</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span>Trade Discount:</span><span id="sDisc">KES 0</span></div>
+        <div style="display:flex;justify-content:space-between;"><span>KRA VAT (16%):</span><span id="sVat">KES 0</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:16px;color:#fff;background:#0b2430;padding:6px 10px;border-radius:6px;margin-top:4px;"><strong>TOTAL (KES):</strong><strong id="sGrand">KES 0</strong></div>
+      </div>
     </div>
     <div class="no-print" style="margin-top:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px;">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-        <select class="in-sm" id="payMode" onchange="calcTot()"><option>M-Pesa Till / Paybill</option><option>Cash Payment</option><option>KCB / Equity Bank EFT</option><option>Corporate LPO / Proforma</option></select>
-        <input class="in-sm" id="payRef" placeholder="M-Pesa Code / Cash Tendered">
+        <select class="in-sm" id="payMode" onchange="drawTicket()"><option>M-Pesa Till / Paybill</option><option>Cash Payment</option><option>KCB / Equity Bank EFT</option><option>Corporate LPO / Proforma</option></select>
+        <input class="in-sm" id="payRef" placeholder="M-Pesa Code / Cash Tendered" oninput="calcTot()">
       </div>
       <div id="chgOut" style="font-size:12.5px;font-weight:700;color:#166534;"></div>
     </div>
-    <div class="no-print" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
-      <button class="btn" style="background:#0b2430;" onclick="completeSale(true)">Save &amp; Print Receipt</button>
-      <button class="btn" style="background:#16a34a;" onclick="waReceipt()">Send WhatsApp Receipt</button>
+    <div class="doc-foot">
+      <div><strong>Notes &amp; Payment Terms:</strong><br>1. Goods remain property of Alji Works Ltd until paid in full.<br>2. Quote valid for 14 days from issue date.<br>3. Inquiries &amp; Dispatch: 0726 868 990 / 0726 011 220.</div>
+      <div style="text-align:right;"><br><br>___________________________<br><strong>Authorized Signature &amp; Stamp</strong><br>For: Alji Works Ltd</div>
+    </div>
+    <div class="no-print" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;">
+      <button class="btn" style="background:#0b2430;" onclick="completeSale(true)">Print / Save PDF</button>
+      <button class="btn" style="background:#16a34a;" onclick="waReceipt()">Send WhatsApp Quote/Receipt</button>
       <button class="btn" style="background:#13566f;" onclick="exportCsv()">Export Daily CSV</button>
-      <button class="btn" style="background:#b91c1c;" onclick="clearTicket()">Clear Ticket</button>
+      <button class="btn" style="background:#b91c1c;" onclick="clearTicket()">Clear Document</button>
     </div>
   </div>
 </div>
-</div><script>
+<script>
 const ITEMS=[
 {c:'pumps',b:'DAYLIFF',n:'Dayliff DSD Borehole Pump 1.2HP',p:62000},{c:'pumps',b:'DAYLIFF',n:'Dayliff DSD Borehole Pump 2.0HP',p:84500},
 {c:'pumps',b:'PEDROLLO',n:'Pedrollo PKm 60 Pump 0.5HP',p:28500},{c:'pumps',b:'PEDROLLO',n:'Pedrollo PKm 80 Pump 1.0HP',p:38000},
@@ -115,7 +150,19 @@ function drawGrid(){const q=document.getElementById('qBox').value.toLowerCase();
 function addLine(name,price){const f=ticket.find(t=>t.name===name&&t.price===price);if(f)f.qty++;else ticket.push({name,price,qty:1});drawTicket();}
 function addCustom(){const n=document.getElementById('cName').value.trim(),p=+document.getElementById('cPrice').value;if(!n||p<=0)return;addLine(n,p);document.getElementById('cName').value='';document.getElementById('cPrice').value='';}
 function modQ(i,d){ticket[i].qty+=d;if(ticket[i].qty<=0)ticket.splice(i,1);drawTicket();}
-function drawTicket(){document.getElementById('rcpMeta').innerText='Receipt #AW-'+Date.now().toString().slice(-6)+' • '+new Date().toLocaleString('en-KE');if(!ticket.length){document.getElementById('tItems').innerHTML='Tap any product on the left to add to receipt.';calcTot();return;}document.getElementById('tItems').innerHTML=ticket.map((t,i)=>`<div class="t-row"><div style="flex:1;"><strong>${t.name}</strong><br><span style="color:#64748b;">${t.qty} x KES ${t.price.toLocaleString()}</span></div><div class="no-print"><button onclick="modQ(${i},-1)" style="padding:2px 7px;">-</button> ${t.qty} <button onclick="modQ(${i},1)" style="padding:2px 7px;">+</button></div><strong>KES ${(t.qty*t.price).toLocaleString()}</strong></div>`).join('');calcTot();}
+function drawTicket(){
+  const dt=document.getElementById('docType').value,pfx={QUOTATION:'QTN','PROFORMA INVOICE':'PRF','TAX INVOICE':'INV','CASH RECEIPT':'RCP','DELIVERY NOTE':'DN'}[dt]||'AW';
+  document.getElementById('docTitleOut').innerText=dt;
+  document.getElementById('rcpMeta').innerHTML='<strong>Ref #:</strong> AW-'+pfx+'-'+Date.now().toString().slice(-6)+'<br><strong>Date:</strong> '+new Date().toLocaleDateString('en-KE',{day:'2-digit',month:'short',year:'numeric'});
+  const kp=document.getElementById('kraPin').value.trim();document.getElementById('coPinOut').innerText=kp?'KRA PIN: '+kp:'';
+  const cn=document.getElementById('custName').value.trim()||'Walk-in Customer',cp=document.getElementById('custPhone').value.trim(),cs=document.getElementById('custSite').value.trim(),cl=document.getElementById('custPin').value.trim();
+  document.getElementById('billToOut').innerHTML='<strong>'+cn+'</strong>'+(cp?'<br>Tel: '+cp:'')+(cs?'<br>Site: '+cs:'')+(cl?'<br>PIN / LPO: '+cl:'');
+  document.getElementById('termsOut').innerHTML='Mode: '+document.getElementById('payMode').value+'<br>Currency: Kenya Shillings (KES)';
+  if(!ticket.length){document.getElementById('tItems').innerHTML='Tap any product on the left to add to document.';calcTot();return;}
+  const rows=ticket.map((t,i)=>`<tr><td>${i+1}</td><td><strong>${t.name}</strong></td><td class="r"><span class="no-print"><button onclick="modQ(${i},-1)" style="padding:1px 6px;">-</button> </span>${t.qty}<span class="no-print"> <button onclick="modQ(${i},1)" style="padding:1px 6px;">+</button></span></td><td class="r">${t.price.toLocaleString()}</td><td class="r"><strong>${(t.qty*t.price).toLocaleString()}</strong></td></tr>`).join('');
+  document.getElementById('tItems').innerHTML='<table class="inv-tbl"><thead><tr><th>#</th><th>Item Description</th><th class="r">Qty</th><th class="r">Unit (KES)</th><th class="r">Total (KES)</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  calcTot();
+}
 function calcTot(){const sub=ticket.reduce((a,b)=>a+b.qty*b.price,0),disc=Math.min(sub,Math.max(0,+document.getElementById('discIn').value||0)),net=sub-disc,vat=Math.round(net*(+document.getElementById('vatMode').value)),grand=net+vat;document.getElementById('sSub').innerText='KES '+sub.toLocaleString();document.getElementById('sDisc').innerText='KES '+disc.toLocaleString();document.getElementById('sVat').innerText='KES '+vat.toLocaleString();document.getElementById('sGrand').innerText='KES '+grand.toLocaleString();const pm=document.getElementById('payMode').value,ref=+document.getElementById('payRef').value||0;document.getElementById('chgOut').innerText=(pm==='Cash Payment'&&ref>=grand&&grand>0)?'Change Due: KES '+(ref-grand).toLocaleString():'';return {sub,disc,vat,grand};}
 function completeSale(doPrint){if(!ticket.length){alert('Add items first.');return;}const t=calcTot(),rec={date:new Date().toISOString(),cust:document.getElementById('custName').value||'Walk-in',phone:document.getElementById('custPhone').value||'',mode:document.getElementById('payMode').value,ref:document.getElementById('payRef').value||'',total:t.grand,items:ticket.map(x=>x.qty+'x '+x.name).join('; ')};sales.push(rec);localStorage.setItem('aw_sales',JSON.stringify(sales));document.getElementById('logCnt').innerText=sales.length;if(doPrint)window.print();}
 function waReceipt(){if(!ticket.length){alert('Add items first.');return;}completeSale(false);const t=calcTot();let ph=(document.getElementById('custPhone').value||'254726868990').replace(/\D/g,'');if(ph.startsWith('0'))ph='254'+ph.slice(1);const lines=['*ALJI WORKS LTD - RECEIPT / PROFORMA*','Ruiru & Eastern Bypass | Tel: 0726 868 990 / 0726 011 220','Customer: '+(document.getElementById('custName').value||'Walk-in'),'---'];ticket.forEach(x=>lines.push(x.qty+'x '+x.name+' = KES '+(x.qty*x.price).toLocaleString()));lines.push('---','*TOTAL: KES '+t.grand.toLocaleString()+'*','Payment: '+document.getElementById('payMode').value+' '+document.getElementById('payRef').value);window.open('https://wa.me/254'+ph+'?text='+encodeURIComponent(lines.join('\\n')),'_blank');}
