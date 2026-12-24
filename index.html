@@ -68,7 +68,7 @@
 function runC1(){var r=+document.getElementById('c1Sys').value,s=+document.getElementById('c1Sqm').value,t=r*s;document.getElementById('c1Tot').innerText='KES '+t.toLocaleString();document.getElementById('c1Sup').innerText='KES '+Math.round(t*0.65).toLocaleString();}
 function runC2(){var u=Math.max(1,+document.getElementById('pUnits').value),f=Math.max(1,+document.getElementById('pFloors').value),q=(u*0.3).toFixed(1),bar=(1.5+f*0.4).toFixed(1);document.getElementById('c2Out').innerText=q+' m\u00B3/hr @ '+bar+' Bar ('+(u>10?'Twin Variable-Speed':'Single Booster')+')';}
 function runC3(){var s=Math.max(20,+document.getElementById('hSqm').value),z=+document.getElementById('hZone').value,btu=s*z,tons=(btu/12000).toFixed(1),reels=Math.max(1,Math.ceil(s/500));document.getElementById('c3Out').innerText=tons+' Tons ('+btu.toLocaleString()+' BTU) \u2022 '+reels+' Fire Hose Reel'+(reels>1?'s':'');}
-</script>  <div style="margin:34px 0;">
+</script>  <div class="container" style="margin:34px auto;">
     <span style="font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#0f766e;text-transform:uppercase;">RUIRU WAREHOUSE STOCK &amp; FIELD VERIFICATION</span>
     <h2 style="font-size:24px;color:#0b2430;margin:4px 0 12px;">Kenyan Regional Hubs, Buyer Guides &amp; Site Verification</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:15px;margin-bottom:20px;">
