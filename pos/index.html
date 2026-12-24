@@ -46,7 +46,7 @@ if(sessionStorage.getItem('aw_pos_ok')==='1'){document.getElementById('posAuth')
 function chkPos(){if(document.getElementById('uIn').value.trim()===POS_USER&&document.getElementById('pIn').value===POS_PASS){sessionStorage.setItem('aw_pos_ok','1');document.getElementById('posAuth').style.display='none';document.getElementById('posMain').style.display='block';}else{document.getElementById('authErr').innerText='Invalid username or password.';}}
 function lockPos(){sessionStorage.removeItem('aw_pos_ok');location.reload();}
 </script>
-<div id="posMain" style="display:none;"><div class="top no-print"><div><strong>AW ALJI WORKS POS</strong> &bull; Ruiru &amp; Eastern Bypass Counter &bull; 0726 868 990 / 0726 011 220</div><div style="display:flex;gap:14px;"><a href="/">Website</a><a href="/shop/">Online Shop</a><a href="#salesLog" onclick="showLog()">Daily Sales Log (<span id="logCnt">0</span>)</a><a href="#" onclick="lockPos()" style="color:#fca5a5;">Lock POS</a></div></div>
+<div id="posMain" style="display:none;"><div class="top no-print"><div><strong>AW ALJI WORKS POS</strong> &bull; Ruiru &amp; Eastern Bypass Counter &bull; 0726 868 990 / 0726 011 220</div><div style="display:flex;gap:14px;"><a href="/">Website</a><a href="/shop/">Online Shop</a><a href="#salesLog" onclick="openHist()">History &amp; Reprint (<span id="logCnt">0</span>)</a><a href="#" onclick="lockPos()" style="color:#fca5a5;">Lock POS</a></div></div>
 <div class="wrap">
   <div class="box no-print">
     <div class="cats">
@@ -164,10 +164,46 @@ function drawTicket(){
   calcTot();
 }
 function calcTot(){const sub=ticket.reduce((a,b)=>a+b.qty*b.price,0),disc=Math.min(sub,Math.max(0,+document.getElementById('discIn').value||0)),net=sub-disc,vat=Math.round(net*(+document.getElementById('vatMode').value)),grand=net+vat;document.getElementById('sSub').innerText='KES '+sub.toLocaleString();document.getElementById('sDisc').innerText='KES '+disc.toLocaleString();document.getElementById('sVat').innerText='KES '+vat.toLocaleString();document.getElementById('sGrand').innerText='KES '+grand.toLocaleString();const pm=document.getElementById('payMode').value,ref=+document.getElementById('payRef').value||0;document.getElementById('chgOut').innerText=(pm==='Cash Payment'&&ref>=grand&&grand>0)?'Change Due: KES '+(ref-grand).toLocaleString():'';return {sub,disc,vat,grand};}
-function completeSale(doPrint){if(!ticket.length){alert('Add items first.');return;}const t=calcTot(),rec={date:new Date().toISOString(),cust:document.getElementById('custName').value||'Walk-in',phone:document.getElementById('custPhone').value||'',mode:document.getElementById('payMode').value,ref:document.getElementById('payRef').value||'',total:t.grand,items:ticket.map(x=>x.qty+'x '+x.name).join('; ')};sales.push(rec);localStorage.setItem('aw_sales',JSON.stringify(sales));document.getElementById('logCnt').innerText=sales.length;if(doPrint)window.print();}
+function completeSale(doPrint){if(!ticket.length){alert('Add items first.');return;}const t=calcTot(),rec={refNo:curRef,docType:document.getElementById('docType').value,date:new Date().toISOString(),cust:document.getElementById('custName').value||'Walk-in',phone:document.getElementById('custPhone').value||'',site:document.getElementById('custSite').value||'',disc:t.disc,mode:document.getElementById('payMode').value,ref:document.getElementById('payRef').value||'',total:t.grand,cart:JSON.parse(JSON.stringify(ticket)),items:ticket.map(x=>x.qty+'x '+x.name).join('; ')};const idx=sales.findIndex(x=>x.refNo===rec.refNo);if(idx>=0)sales[idx]=rec;else sales.unshift(rec);localStorage.setItem('aw_sales',JSON.stringify(sales));syncCloud(rec);if(doPrint)window.print();return;}function oldCompleteSale(doPrint){if(!ticket.length){alert('Add items first.');return;}const t=calcTot(),rec={date:new Date().toISOString(),cust:document.getElementById('custName').value||'Walk-in',phone:document.getElementById('custPhone').value||'',mode:document.getElementById('payMode').value,ref:document.getElementById('payRef').value||'',total:t.grand,items:ticket.map(x=>x.qty+'x '+x.name).join('; ')};sales.push(rec);localStorage.setItem('aw_sales',JSON.stringify(sales));document.getElementById('logCnt').innerText=sales.length;if(doPrint)window.print();}
 function waReceipt(){if(!ticket.length){alert('Add items first.');return;}completeSale(false);const t=calcTot();let ph=(document.getElementById('custPhone').value||'254726868990').replace(/\D/g,'');if(ph.startsWith('0'))ph='254'+ph.slice(1);const lines=['*ALJI WORKS LTD - RECEIPT / PROFORMA*','Ruiru & Eastern Bypass | Tel: 0726 868 990 / 0726 011 220','Customer: '+(document.getElementById('custName').value||'Walk-in'),'---'];ticket.forEach(x=>lines.push(x.qty+'x '+x.name+' = KES '+(x.qty*x.price).toLocaleString()));lines.push('---','*TOTAL: KES '+t.grand.toLocaleString()+'*','Payment: '+document.getElementById('payMode').value+' '+document.getElementById('payRef').value);window.open('https://wa.me/254'+ph+'?text='+encodeURIComponent(lines.join('\\n')),'_blank');}
 function exportCsv(){if(!sales.length){alert('No saved sales yet.');return;}const rows=['Date,Customer,Phone,PaymentMode,Ref,TotalKES,Items'].concat(sales.map(s=>`"${s.date}","${s.cust}","${s.phone}","${s.mode}","${s.ref}",${s.total},"${s.items}"`));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download='aljiworks-pos-sales.csv';a.click();}
-function clearTicket(){ticket=[];document.getElementById('discIn').value=0;document.getElementById('payRef').value='';drawTicket();}
+function clearTicket(){curRef='AW-RCP-'+Date.now().toString().slice(-6);ticket=[];document.getElementById('discIn').value=0;document.getElementById('payRef').value='';drawTicket();}
 function showLog(){alert('Saved Counter Sales Today: '+sales.length+' | Total: KES '+sales.reduce((a,b)=>a+b.total,0).toLocaleString());}
+let curRef='AW-RCP-'+Date.now().toString().slice(-6);
+async function syncCloud(rec){
+  try{
+    if(rec){await fetch('/api/pos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)});}
+    const r=await fetch('/api/pos');const j=await r.json();
+    if(j.cloud&&Array.isArray(j.records)){sales=j.records;localStorage.setItem('aw_sales',JSON.stringify(sales));document.getElementById('hMode').innerText='Cloud Synced';}
+    else{document.getElementById('hMode').innerText='Device Local';}
+  }catch(e){document.getElementById('hMode').innerText='Device Local';}
+  document.getElementById('logCnt').innerText=sales.length;
+}
+function openHist(){document.getElementById('histModal').style.display='block';syncCloud().then(drawHist);}
+function drawHist(){
+  const q=(document.getElementById('hSearch').value||'').toLowerCase();
+  const list=sales.filter(s=>(s.refNo+s.docType+s.cust+s.site+s.phone).toLowerCase().includes(q));
+  document.getElementById('hRows').innerHTML=list.length?list.map((s,i)=>`<tr><td><strong>${s.refNo||'-'}</strong></td><td>${s.docType||'RECEIPT'}</td><td>${new Date(s.date).toLocaleDateString('en-KE')}</td><td>${s.cust}<br><span style="color:#64748b;font-size:11px;">${s.site||s.phone||''}</span></td><td class="r"><strong>KES ${(s.total||0).toLocaleString()}</strong></td><td><button class="btn" style="background:#13566f;padding:5px 10px;font-size:12px;" onclick="loadDoc(${i})">Load / Reprint</button></td></tr>`).join(''):'<tr><td colspan="6">No matching saved documents yet.</td></tr>';
+}
+function loadDoc(i){
+  const s=sales[i];if(!s||!s.cart)return;
+  curRef=s.refNo;document.getElementById('docType').value=s.docType||'CASH RECEIPT';
+  document.getElementById('custName').value=s.cust==='Walk-in'?'':s.cust;
+  document.getElementById('custPhone').value=s.phone||'';document.getElementById('custSite').value=s.site||'';
+  document.getElementById('discIn').value=s.disc||0;document.getElementById('payMode').value=s.mode||'M-Pesa Till / Paybill';
+  document.getElementById('payRef').value=s.ref||'';ticket=JSON.parse(JSON.stringify(s.cart));
+  document.getElementById('histModal').style.display='none';drawTicket();
+}
+syncCloud();
 document.getElementById('logCnt').innerText=sales.length;drawGrid();drawTicket();
-</script></body></html>
+</script><div id="histModal" class="no-print" style="display:none;position:fixed;inset:0;background:rgba(11,36,48,.75);z-index:998;padding:20px;overflow-y:auto;">
+  <div style="background:#fff;max-width:860px;margin:20px auto;border-radius:14px;padding:20px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <strong style="font-size:18px;color:#0b2430;">Saved Invoices, Quotations &amp; Receipts (<span id="hMode">Cloud + Local</span>)</strong>
+      <button class="btn" style="background:#b91c1c;" onclick="document.getElementById('histModal').style.display='none'">Close &times;</button>
+    </div>
+    <input class="s-in" id="hSearch" placeholder="Search by Ref #, Client Name, Phone, Site, or Document Type..." oninput="drawHist()">
+    <div style="overflow-x:auto;"><table class="inv-tbl"><thead><tr><th>Ref #</th><th>Type</th><th>Date</th><th>Client / Site</th><th class="r">Total (KES)</th><th>Action</th></tr></thead><tbody id="hRows"></tbody></table></div>
+  </div>
+</div>
+</body></html>
