@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alji Works POS &amp; Proforma Counter | Ruiru &amp; Nairobi</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f1f5f9;color:#0f172a}
+.top{background:#0b2430;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.top a{color:#38bdf8;text-decoration:none;font-weight:700;font-size:13.5px}
+.wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;padding:16px;max-width:1360px;margin:0 auto}@media(max-width:900px){.wrap{grid-template-columns:1fr}}
+.box{background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:16px}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px}.c-btn{padding:7px 12px;border:1px solid #cbd5e1;border-radius:99px;background:#fff;font-weight:700;font-size:12.5px;cursor:pointer;white-space:nowrap}.c-btn.active{background:#13566f;color:#fff;border-color:#13566f}
+.s-in{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px;max-height:66vh;overflow-y:auto}
+.item{border:1px solid #cbd5e1;border-radius:10px;padding:11px;background:#f8fafc;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}.item:hover{border-color:#13566f;background:#fff}
+.t-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid #e2e8f0;font-size:13px;gap:6px}
+.in-sm{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13.5px;margin-bottom:8px}
+.btn{padding:10px 14px;border:none;border-radius:8px;font-weight:700;font-size:13.5px;cursor:pointer;color:#fff}
+@media print{.no-print{display:none!important}body{background:#fff}.wrap{display:block;padding:0}.box{border:none;padding:0}}
+</style></head><body>
+<div class="top no-print"><div><strong>AW ALJI WORKS POS</strong> &bull; Ruiru &amp; Eastern Bypass Counter &bull; 0726 868 990 / 0726 011 220</div><div style="display:flex;gap:14px;"><a href="/">Website</a><a href="/shop/">Online Shop</a><a href="#salesLog" onclick="showLog()">Daily Sales Log (<span id="logCnt">0</span>)</a></div></div>
+<div class="wrap">
+  <div class="box no-print">
+    <div class="cats">
+      <button class="c-btn active" onclick="setCat('all',this)">All Items</button>
+      <button class="c-btn" onclick="setCat('pumps',this)">Pumps</button>
+      <button class="c-btn" onclick="setCat('tanks',this)">Tanks &amp; Solar</button>
+      <button class="c-btn" onclick="setCat('pipes',this)">Pipes &amp; Valves</button>
+      <button class="c-btn" onclick="setCat('fire',this)">Fire Safety</button>
+      <button class="c-btn" onclick="setCat('hvac',this)">HVAC &amp; AC</button>
+    </div>
+    <input class="s-in" id="qBox" placeholder="Scan / search Dayliff, Kentank, Pedrollo, PPR, Fire, Hisense..." oninput="drawGrid()">
+    <div style="display:flex;gap:6px;margin-bottom:10px;">
+      <input id="cName" placeholder="Custom item / Labor / Delivery" style="flex:2;padding:8px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;">
+      <input id="cPrice" type="number" placeholder="KES Price" style="flex:1;padding:8px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;">
+      <button class="btn" style="background:#13566f;" onclick="addCustom()">+ Add</button>
+    </div>
+    <div class="grid" id="pGrid"></div>
+  </div>
+  <div class="box" id="receiptArea">
+    <div style="text-align:center;border-bottom:1px dashed #94a3b8;padding-bottom:10px;margin-bottom:10px;">
+      <strong style="font-size:17px;color:#0b2430;">ALJI WORKS LTD</strong><br>
+      <span style="font-size:12px;color:#475569;">Mechanical Building Services Contracting &amp; Products<br>Ruiru &amp; Eastern Bypass &bull; Tel: 0726 868 990 / 0726 011 220 &bull; info@aljiworks.co.ke</span><br>
+      <span id="rcpMeta" style="font-size:11.5px;color:#64748b;font-weight:700;"></span>
+    </div>
+    <div class="no-print" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+      <input class="in-sm" id="custName" placeholder="Customer / Site Name">
+      <input class="in-sm" id="custPhone" placeholder="Customer Phone (e.g. 0722...)">
+    </div>
+    <div id="tItems" style="min-height:110px;margin-bottom:10px;font-size:13px;color:#475569;">Tap any product on the left to add to receipt.</div>
+    <div class="no-print" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+      <select class="in-sm" id="vatMode" onchange="calcTot()"><option value="0">Prices Excl. VAT (0%)</option><option value="0.16">Add 16% KRA VAT</option></select>
+      <input class="in-sm" id="discIn" type="number" value="0" min="0" placeholder="Discount (KES)" oninput="calcTot()">
+    </div>
+    <div style="font-size:13.5px;line-height:1.7;border-top:1px solid #cbd5e1;padding-top:8px;">
+      <div style="display:flex;justify-content:space-between;"><span>Subtotal:</span><strong id="sSub">KES 0</strong></div>
+      <div style="display:flex;justify-content:space-between;"><span>Discount:</span><span id="sDisc">KES 0</span></div>
+      <div style="display:flex;justify-content:space-between;"><span>VAT (16%):</span><span id="sVat">KES 0</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:18px;color:#0b2430;border-top:2px solid #0b2430;margin-top:4px;padding-top:4px;"><strong>GRAND TOTAL:</strong><strong id="sGrand">KES 0</strong></div>
+    </div>
+    <div class="no-print" style="margin-top:10px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+        <select class="in-sm" id="payMode" onchange="calcTot()"><option>M-Pesa Till / Paybill</option><option>Cash Payment</option><option>KCB / Equity Bank EFT</option><option>Corporate LPO / Proforma</option></select>
+        <input class="in-sm" id="payRef" placeholder="M-Pesa Code / Cash Tendered">
+      </div>
+      <div id="chgOut" style="font-size:12.5px;font-weight:700;color:#166534;"></div>
+    </div>
+    <div class="no-print" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;">
+      <button class="btn" style="background:#0b2430;" onclick="completeSale(true)">Save &amp; Print Receipt</button>
+      <button class="btn" style="background:#16a34a;" onclick="waReceipt()">Send WhatsApp Receipt</button>
+      <button class="btn" style="background:#13566f;" onclick="exportCsv()">Export Daily CSV</button>
+      <button class="btn" style="background:#b91c1c;" onclick="clearTicket()">Clear Ticket</button>
+    </div>
+  </div>
+</div>
+<script>
+const ITEMS=[
+{c:'pumps',b:'DAYLIFF',n:'Dayliff DSD Borehole Pump 1.2HP',p:62000},{c:'pumps',b:'DAYLIFF',n:'Dayliff DSD Borehole Pump 2.0HP',p:84500},
+{c:'pumps',b:'PEDROLLO',n:'Pedrollo PKm 60 Pump 0.5HP',p:28500},{c:'pumps',b:'PEDROLLO',n:'Pedrollo PKm 80 Pump 1.0HP',p:38000},
+{c:'pumps',b:'GRUNDFOS',n:'Grundfos Scala2 3-45 Booster',p:88500},{c:'pumps',b:'GRUNDFOS',n:'Grundfos CMBE Twin Booster Skid',p:265000},
+{c:'pumps',b:'DAYLIFF',n:'Dayliff DDW Sewage Pump 1.5HP',p:49500},{c:'tanks',b:'KENTANK',n:'Kentank 2,500L Vertical Tank',p:22800},
+{c:'tanks',b:'KENTANK',n:'Kentank 5,000L Horizontal Tank',p:42900},{c:'tanks',b:'KENTANK',n:'Kentank 10,000L Vertical Tank',p:84500},
+{c:'tanks',b:'ALJI',n:'200L Pressurized Solar Heater',p:128000},{c:'tanks',b:'ALJI',n:'300L Pressurized Solar Heater',p:168000},
+{c:'pipes',b:'KEBS',n:'PN20 PPR Pipe 25mm (4m Bar)',p:680},{c:'pipes',b:'KEBS',n:'PN20 PPR Pipe 32mm (4m Bar)',p:1120},
+{c:'pipes',b:'KEBS',n:'PN20 PPR Pipe 40mm (4m Bar)',p:1850},{c:'pipes',b:'KEBS',n:'PE100 HDPE 32mm PN12.5 (100m)',p:16500},
+{c:'pipes',b:'KEBS',n:'PE100 HDPE 50mm PN12.5 (100m)',p:36800},{c:'pipes',b:'BRASS',n:'2-Inch Brass Gate Valve PN16',p:4850},
+{c:'pipes',b:'KEBS',n:'110mm uPVC Soil Pipe (6m)',p:3450},{c:'fire',b:'ALJI',n:'9kg ABC Dry Powder Extinguisher',p:4400},
+{c:'fire',b:'ALJI',n:'5kg CO2 Fire Extinguisher',p:12800},{c:'fire',b:'ALJI',n:'30m Swivel Fire Hose Reel Set',p:42500},
+{c:'fire',b:'ALJI',n:'Recessed Hose Reel Steel Cabinet',p:14500},{c:'fire',b:'EN54',n:'2-Loop Addressable Fire Alarm Kit',p:148000},
+{c:'fire',b:'UL/FM',n:'4-Inch DN100 Dry Riser Breeching',p:24500},{c:'hvac',b:'HISENSE',n:'Hisense 12,000 BTU Inverter AC',p:58500},
+{c:'hvac',b:'HISENSE',n:'Hisense 18,000 BTU Inverter AC',p:74900},{c:'hvac',b:'HISENSE',n:'Hisense 24,000 BTU Inverter AC',p:96500},
+{c:'hvac',b:'SCL',n:'SCL 18,000 BTU Split AC',p:69900},{c:'hvac',b:'MIDEA',n:'36,000 BTU 3-Ton Cassette AC',p:192000}
+];
+let cat='all',ticket=[],sales=JSON.parse(localStorage.getItem('aw_sales')||'[]');
+function setCat(c,el){cat=c;document.querySelectorAll('.c-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');drawGrid();}
+function drawGrid(){const q=document.getElementById('qBox').value.toLowerCase();document.getElementById('pGrid').innerHTML=ITEMS.filter(x=>(cat==='all'||x.c===cat)&&(x.n.toLowerCase().includes(q)||x.b.toLowerCase().includes(q))).map(x=>`<div class="item" onclick="addLine('${x.n.replace(/'/g,"\\'")}',${x.p})"><div><span style="font-size:10px;font-weight:800;color:#13566f;">${x.b}</span><div style="font-size:13px;font-weight:700;margin:3px 0;">${x.n}</div></div><strong style="font-size:14px;color:#0b2430;">KES ${x.p.toLocaleString()}</strong></div>`).join('');}
+function addLine(name,price){const f=ticket.find(t=>t.name===name&&t.price===price);if(f)f.qty++;else ticket.push({name,price,qty:1});drawTicket();}
+function addCustom(){const n=document.getElementById('cName').value.trim(),p=+document.getElementById('cPrice').value;if(!n||p<=0)return;addLine(n,p);document.getElementById('cName').value='';document.getElementById('cPrice').value='';}
+function modQ(i,d){ticket[i].qty+=d;if(ticket[i].qty<=0)ticket.splice(i,1);drawTicket();}
+function drawTicket(){document.getElementById('rcpMeta').innerText='Receipt #AW-'+Date.now().toString().slice(-6)+' • '+new Date().toLocaleString('en-KE');if(!ticket.length){document.getElementById('tItems').innerHTML='Tap any product on the left to add to receipt.';calcTot();return;}document.getElementById('tItems').innerHTML=ticket.map((t,i)=>`<div class="t-row"><div style="flex:1;"><strong>${t.name}</strong><br><span style="color:#64748b;">${t.qty} x KES ${t.price.toLocaleString()}</span></div><div class="no-print"><button onclick="modQ(${i},-1)" style="padding:2px 7px;">-</button> ${t.qty} <button onclick="modQ(${i},1)" style="padding:2px 7px;">+</button></div><strong>KES ${(t.qty*t.price).toLocaleString()}</strong></div>`).join('');calcTot();}
+function calcTot(){const sub=ticket.reduce((a,b)=>a+b.qty*b.price,0),disc=Math.min(sub,Math.max(0,+document.getElementById('discIn').value||0)),net=sub-disc,vat=Math.round(net*(+document.getElementById('vatMode').value)),grand=net+vat;document.getElementById('sSub').innerText='KES '+sub.toLocaleString();document.getElementById('sDisc').innerText='KES '+disc.toLocaleString();document.getElementById('sVat').innerText='KES '+vat.toLocaleString();document.getElementById('sGrand').innerText='KES '+grand.toLocaleString();const pm=document.getElementById('payMode').value,ref=+document.getElementById('payRef').value||0;document.getElementById('chgOut').innerText=(pm==='Cash Payment'&&ref>=grand&&grand>0)?'Change Due: KES '+(ref-grand).toLocaleString():'';return {sub,disc,vat,grand};}
+function completeSale(doPrint){if(!ticket.length){alert('Add items first.');return;}const t=calcTot(),rec={date:new Date().toISOString(),cust:document.getElementById('custName').value||'Walk-in',phone:document.getElementById('custPhone').value||'',mode:document.getElementById('payMode').value,ref:document.getElementById('payRef').value||'',total:t.grand,items:ticket.map(x=>x.qty+'x '+x.name).join('; ')};sales.push(rec);localStorage.setItem('aw_sales',JSON.stringify(sales));document.getElementById('logCnt').innerText=sales.length;if(doPrint)window.print();}
+function waReceipt(){if(!ticket.length){alert('Add items first.');return;}completeSale(false);const t=calcTot();let ph=(document.getElementById('custPhone').value||'254726868990').replace(/\D/g,'');if(ph.startsWith('0'))ph='254'+ph.slice(1);const lines=['*ALJI WORKS LTD - RECEIPT / PROFORMA*','Ruiru & Eastern Bypass | Tel: 0726 868 990 / 0726 011 220','Customer: '+(document.getElementById('custName').value||'Walk-in'),'---'];ticket.forEach(x=>lines.push(x.qty+'x '+x.name+' = KES '+(x.qty*x.price).toLocaleString()));lines.push('---','*TOTAL: KES '+t.grand.toLocaleString()+'*','Payment: '+document.getElementById('payMode').value+' '+document.getElementById('payRef').value);window.open('https://wa.me/254'+ph+'?text='+encodeURIComponent(lines.join('\\n')),'_blank');}
+function exportCsv(){if(!sales.length){alert('No saved sales yet.');return;}const rows=['Date,Customer,Phone,PaymentMode,Ref,TotalKES,Items'].concat(sales.map(s=>`"${s.date}","${s.cust}","${s.phone}","${s.mode}","${s.ref}",${s.total},"${s.items}"`));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download='aljiworks-pos-sales.csv';a.click();}
+function clearTicket(){ticket=[];document.getElementById('discIn').value=0;document.getElementById('payRef').value='';drawTicket();}
+function showLog(){alert('Saved Counter Sales Today: '+sales.length+' | Total: KES '+sales.reduce((a,b)=>a+b.total,0).toLocaleString());}
+document.getElementById('logCnt').innerText=sales.length;drawGrid();drawTicket();
+</script></body></html>
