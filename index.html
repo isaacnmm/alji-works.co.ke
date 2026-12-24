@@ -23,32 +23,7 @@
     </div>
   </div>
 
-  <h2 style="font-size:24px;color:#0b2430;margin-bottom:6px;">Interactive Engineering Calculators for Kenyan Buildings</h2>
-  <p style="font-size:14.5px;color:#475569;margin-bottom:14px;">Size your booster pumps, HVAC cooling tonnage, and County Fire Compliance quantities instantly before ordering stock or requesting a site visit.</p>
-  <div class="calc-grid">
-    <div class="calc-card">
-      <span style="font-size:11px;font-weight:800;color:#13566f;text-transform:uppercase;">CALCULATOR 2 &bull; BOOSTER PUMP SIZING</span>
-      <h3 style="font-size:17.5px;margin:4px 0 10px;">Apartment / Office Booster Pump Duty</h3>
-      <label style="font-size:12px;font-weight:700;color:#475569;">Number of Units / Bathrooms</label>
-      <input id="pUnits" type="number" value="16" min="2" max="200" oninput="runC2()">
-      <label style="font-size:12px;font-weight:700;color:#475569;">Building Storeys (Floors)</label>
-      <input id="pFloors" type="number" value="5" min="1" max="25" oninput="runC2()">
-      <div class="calc-res"><span style="font-size:11.5px;color:#475569;display:block;">Recommended Grundfos / Pedrollo Duty:</span><strong id="c2Out" style="font-size:16px;color:#0b2430;">4.8 m&sup3;/hr @ 3.5 Bar (Twin Variable-Speed)</strong></div>
-      <a href="/booster-pump-sizing-kenya/" style="font-size:13.5px;font-weight:700;color:#13566f;text-decoration:none;">Open Full Booster Pump Sizing Guide &rarr;</a>
-    </div>
-    <div class="calc-card">
-      <span style="font-size:11px;font-weight:800;color:#13566f;text-transform:uppercase;">CALCULATOR 3 &bull; HVAC &amp; FIRE COMPLIANCE</span>
-      <h3 style="font-size:17.5px;margin:4px 0 10px;">AC Cooling Load (Tons) &amp; Fire Hose Reels</h3>
-      <label style="font-size:12px;font-weight:700;color:#475569;">Conditioned Floor Area (SQM)</label>
-      <input id="hSqm" type="number" value="400" min="20" max="10000" oninput="runC3()">
-      <label style="font-size:12px;font-weight:700;color:#475569;">Climate Zone</label>
-      <select id="hZone" onchange="runC3()"><option value="550" selected>Nairobi / Ruiru / Kiambu (550 BTU/sqm)</option><option value="750">Mombasa / Kisumu / Coastal (750 BTU/sqm)</option></select>
-      <div class="calc-res"><span style="font-size:11.5px;color:#475569;display:block;">Required Cooling &amp; Fire Coverage:</span><strong id="c3Out" style="font-size:15.5px;color:#0b2430;">18.3 Tons (220,000 BTU) &bull; 1 Hose Reel</strong></div>
-      <a href="/vrf-air-conditioning-nairobi/" style="font-size:13.5px;font-weight:700;color:#13566f;text-decoration:none;">Compare VRF vs. Split AC Costs &rarr;</a>
-    </div>
-  </div>
-
-    <div id="home-shop" style="margin:34px 0 40px;">
+  <div id="home-shop" style="margin:34px 0 40px;">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
       <div>
         <span style="font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#0f766e;text-transform:uppercase;">DIRECT STOCK-TO-SITE STOREFRONT</span>
