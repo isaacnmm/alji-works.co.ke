@@ -16,7 +16,27 @@
 .btn{padding:10px 14px;border:none;border-radius:8px;font-weight:700;font-size:13.5px;cursor:pointer;color:#fff}
 @media print{.no-print{display:none!important}body{background:#fff}.wrap{display:block;padding:0}.box{border:none;padding:0}}
 </style></head><body>
-<div class="top no-print"><div><strong>AW ALJI WORKS POS</strong> &bull; Ruiru &amp; Eastern Bypass Counter &bull; 0726 868 990 / 0726 011 220</div><div style="display:flex;gap:14px;"><a href="/">Website</a><a href="/shop/">Online Shop</a><a href="#salesLog" onclick="showLog()">Daily Sales Log (<span id="logCnt">0</span>)</a></div></div>
+<div id="posAuth" style="position:fixed;inset:0;background:#0b2430;display:flex;align-items:center;justify-content:center;padding:20px;z-index:999;">
+  <div style="background:#fff;border-radius:14px;padding:28px;max-width:360px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.35);">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+      <span style="background:#13566f;color:#fff;font-weight:800;padding:7px 10px;border-radius:8px;">AW</span>
+      <div><strong style="display:block;font-size:17px;color:#0b2430;">ALJI WORKS POS</strong><span style="font-size:11.5px;color:#64748b;font-weight:700;">Ruiru &amp; Nairobi Counter Login</span></div>
+    </div>
+    <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px;">Username</label>
+    <input id="uIn" placeholder="Enter username" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:10px;font-size:14px;">
+    <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px;">Password</label>
+    <input id="pIn" type="password" placeholder="Enter password" onkeydown="if(event.key==='Enter')chkPos()" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:12px;font-size:14px;">
+    <div id="authErr" style="color:#b91c1c;font-size:12.5px;font-weight:700;margin-bottom:8px;"></div>
+    <button onclick="chkPos()" style="width:100%;padding:11px;background:#13566f;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:14.5px;cursor:pointer;">Unlock Counter POS &rarr;</button>
+  </div>
+</div>
+<script>
+const POS_USER='admin',POS_PASS='alji2027';
+if(sessionStorage.getItem('aw_pos_ok')==='1')document.getElementById('posAuth').style.display='none';
+function chkPos(){if(document.getElementById('uIn').value.trim()===POS_USER&&document.getElementById('pIn').value===POS_PASS){sessionStorage.setItem('aw_pos_ok','1');document.getElementById('posAuth').style.display='none';}else{document.getElementById('authErr').innerText='Invalid username or password.';}}
+function lockPos(){sessionStorage.removeItem('aw_pos_ok');location.reload();}
+</script>
+<div class="top no-print"><div><strong>AW ALJI WORKS POS</strong> &bull; Ruiru &amp; Eastern Bypass Counter &bull; 0726 868 990 / 0726 011 220</div><div style="display:flex;gap:14px;"><a href="/">Website</a><a href="/shop/">Online Shop</a><a href="#salesLog" onclick="showLog()">Daily Sales Log (<span id="logCnt">0</span>)</a><a href="#" onclick="lockPos()" style="color:#fca5a5;">Lock POS</a></div></div>
 <div class="wrap">
   <div class="box no-print">
     <div class="cats">
