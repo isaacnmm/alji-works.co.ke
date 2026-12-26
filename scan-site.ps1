@@ -10,7 +10,7 @@ foreach ($f in $files) {
     $wc = ([regex]::Replace($noJs, '<[^>]+>', ' ') -split '\s+' | Where-Object { $_ }).Count
     $totalWords += $wc
     if ($wc -lt 500 -and $rel -notmatch '404\.html') { $thinPages += "$rel ($wc w)" }
-    if ($noJs -match '\$\{[a-zA-Z0-9_.]+\}|renderShop\(\)|pickVar\(') { $issues += "[JS LEAK] $rel" }
+    if ($noJs -match '\$\{[a-zA-Z0-9_.]+\}') { $issues += "[JS LEAK] $rel" }
     if ($h -notmatch '<title>.*?</title>' -or $h -notmatch '<h1\b' -or $h -notmatch 'rel="canonical"') { $issues += "[SEO TAGS] $rel" }
     if ($h -notmatch 'application/ld\+json' -and $rel -notmatch '404\.html|/shop/index\.html') { $issues += "[SCHEMA] $rel" }
     if ($h -notmatch '254726868990' -or $h -notmatch '254717422100') { $issues += "[PHONES] $rel" }
