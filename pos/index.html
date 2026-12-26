@@ -25,7 +25,7 @@
 .inv-tbl th.r,.inv-tbl td.r{text-align:right}
 .doc-foot{margin-top:16px;padding-top:12px;border-top:1px solid #cbd5e1;font-size:11.5px;color:#475569;display:grid;grid-template-columns:1.3fr 1fr;gap:14px}
 @media print{@page{margin:12mm}.doc-grid,.inv-tbl th{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
-</style></head><body>
+@media(max-width:700px){.doc-head,.doc-grid,.doc-foot{grid-template-columns:1fr!important;flex-direction:column!important;text-align:left!important}.doc-type{text-align:left!important}input,select{font-size:16px!important}}</style></head><body>
 <div id="posAuth" style="position:fixed;inset:0;background:#0b2430;display:flex;align-items:center;justify-content:center;padding:20px;z-index:999;">
   <div style="background:#fff;border-radius:14px;padding:28px;max-width:360px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.35);">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
