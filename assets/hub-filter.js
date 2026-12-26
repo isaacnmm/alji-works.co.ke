@@ -1,4 +1,4 @@
-﻿function filterHub(){
+function filterHub(){
   var q=(document.getElementById("hub-q").value||"").toLowerCase();
   var items=document.querySelectorAll("#hub-list li"),shown=0;
   items.forEach(function(li){
