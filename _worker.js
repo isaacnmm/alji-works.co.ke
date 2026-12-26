@@ -5,9 +5,9 @@ export default {
     if (isProtected) {
       const auth = request.headers.get("Authorization") || "";
       if (auth !== "Basic " + btoa("admin:alji2027")) {
-        return new Response("Alji Works POS — Authentication Required", {
+        return new Response("Aljiworks Limited POS — Authentication Required", {
           status: 401,
-          headers: { "WWW-Authenticate": 'Basic realm="Alji Works POS"' }
+          headers: { "WWW-Authenticate": 'Basic realm="Aljiworks Limited POS"' }
         });
       }
     }

@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Alji Works POS &amp; Proforma Counter | Ruiru &amp; Nairobi</title>
+<title>Aljiworks Limited POS &amp; Proforma Counter | Ruiru &amp; Nairobi</title>
 <meta name="robots" content="noindex,nofollow">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f1f5f9;color:#0f172a}
@@ -30,7 +30,7 @@
   <div style="background:#fff;border-radius:14px;padding:28px;max-width:360px;width:100%;box-shadow:0 12px 30px rgba(0,0,0,.35);">
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
       <span style="background:#13566f;color:#fff;font-weight:800;padding:7px 10px;border-radius:8px;">AW</span>
-      <div><strong style="display:block;font-size:17px;color:#0b2430;">ALJI WORKS POS</strong><span style="font-size:11.5px;color:#64748b;font-weight:700;">Ruiru &amp; Nairobi Counter Login</span></div>
+      <div><strong style="display:block;font-size:17px;color:#0b2430;">ALJIWORKS LIMITED POS</strong><span style="font-size:11.5px;color:#64748b;font-weight:700;">Ruiru &amp; Nairobi Counter Login</span></div>
     </div>
     <label style="display:block;font-size:12.5px;font-weight:700;color:#334155;margin-bottom:4px;">Username</label>
     <input id="uIn" placeholder="Enter username" style="width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:10px;font-size:14px;">
@@ -46,7 +46,7 @@ if(sessionStorage.getItem('aw_pos_ok')==='1'){document.getElementById('posAuth')
 function chkPos(){if(document.getElementById('uIn').value.trim()===POS_USER&&document.getElementById('pIn').value===POS_PASS){sessionStorage.setItem('aw_pos_ok','1');document.getElementById('posAuth').style.display='none';document.getElementById('posMain').style.display='block';}else{document.getElementById('authErr').innerText='Invalid username or password.';}}
 function lockPos(){sessionStorage.removeItem('aw_pos_ok');location.reload();}
 </script>
-<div id="posMain" style="display:none;"><div class="top no-print"><div><strong>AW ALJI WORKS POS</strong> &bull; Ruiru &amp; Eastern Bypass Counter &bull; +254726868990 / +254717422100</div><div style="display:flex;gap:14px;"><a href="/">Website</a><a href="/shop/">Online Shop</a><a href="#salesLog" onclick="openHist()">History &amp; Reprint (<span id="logCnt">0</span>)</a><a href="#" onclick="lockPos()" style="color:#fca5a5;">Lock POS</a></div></div>
+<div id="posMain" style="display:none;"><div class="top no-print"><div><strong>AW ALJIWORKS LIMITED POS</strong> &bull; Ruiru &amp; Eastern Bypass Counter &bull; +254726868990 / +254717422100</div><div style="display:flex;gap:14px;"><a href="/">Website</a><a href="/shop/">Online Shop</a><a href="#salesLog" onclick="openHist()">History &amp; Reprint (<span id="logCnt">0</span>)</a><a href="#" onclick="lockPos()" style="color:#fca5a5;">Lock POS</a></div></div>
 <div class="wrap">
   <div class="box no-print">
     <div class="cats">
@@ -80,7 +80,7 @@ function lockPos(){sessionStorage.removeItem('aw_pos_ok');location.reload();}
       <div style="display:flex;gap:10px;align-items:flex-start;">
         <span class="doc-badge">AW</span>
         <div>
-          <strong style="font-size:17px;color:#0b2430;display:block;line-height:1.1;">ALJI WORKS LTD</strong>
+          <strong style="font-size:17px;color:#0b2430;display:block;line-height:1.1;">ALJIWORKS LIMITED</strong>
           <span style="font-size:11.5px;color:#475569;display:block;margin-top:3px;">Mechanical Building Services Contracting &amp; Products<br>Plumbing &bull; Fire Safety &bull; HVAC &bull; Stock-to-Site Supply<br>Ruiru &amp; Eastern Bypass, Kiambu &bull; Tel: +254726868990 / +254717422100<br>Web: https://aljiworks.co.ke &bull; Email: info@aljiworks.co.ke</span>
           <span id="coPinOut" style="font-size:11px;font-weight:700;color:#0b2430;"></span>
         </div>
@@ -115,8 +115,8 @@ function lockPos(){sessionStorage.removeItem('aw_pos_ok');location.reload();}
       <div id="chgOut" style="font-size:12.5px;font-weight:700;color:#166534;"></div>
     </div>
     <div class="doc-foot">
-      <div><strong>Notes &amp; Payment Terms:</strong><br>1. Goods remain property of Alji Works Ltd until paid in full.<br>2. Quote valid for 14 days from issue date.<br>3. Inquiries &amp; Dispatch: +254726868990 / +254717422100.</div>
-      <div style="text-align:right;"><br><br>___________________________<br><strong>Authorized Signature &amp; Stamp</strong><br>For: Alji Works Ltd</div>
+      <div><strong>Notes &amp; Payment Terms:</strong><br>1. Goods remain property of Aljiworks Limited until paid in full.<br>2. Quote valid for 14 days from issue date.<br>3. Inquiries &amp; Dispatch: +254726868990 / +254717422100.</div>
+      <div style="text-align:right;"><br><br>___________________________<br><strong>Authorized Signature &amp; Stamp</strong><br>For: Aljiworks Limited</div>
     </div>
     <div class="no-print" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;">
       <button class="btn" style="background:#0b2430;" onclick="completeSale(true)">Print / Save PDF</button>
@@ -165,7 +165,7 @@ function drawTicket(){
 }
 function calcTot(){const sub=ticket.reduce((a,b)=>a+b.qty*b.price,0),disc=Math.min(sub,Math.max(0,+document.getElementById('discIn').value||0)),net=sub-disc,vat=Math.round(net*(+document.getElementById('vatMode').value)),grand=net+vat;document.getElementById('sSub').innerText='KES '+sub.toLocaleString();document.getElementById('sDisc').innerText='KES '+disc.toLocaleString();document.getElementById('sVat').innerText='KES '+vat.toLocaleString();document.getElementById('sGrand').innerText='KES '+grand.toLocaleString();const pm=document.getElementById('payMode').value,ref=+document.getElementById('payRef').value||0;document.getElementById('chgOut').innerText=(pm==='Cash Payment'&&ref>=grand&&grand>0)?'Change Due: KES '+(ref-grand).toLocaleString():'';return {sub,disc,vat,grand};}
 function completeSale(doPrint){if(!ticket.length){alert('Add items first.');return;}const t=calcTot(),rec={refNo:curRef,docType:document.getElementById('docType').value,date:new Date().toISOString(),cust:document.getElementById('custName').value||'Walk-in',phone:document.getElementById('custPhone').value||'',site:document.getElementById('custSite').value||'',disc:t.disc,mode:document.getElementById('payMode').value,ref:document.getElementById('payRef').value||'',total:t.grand,cart:JSON.parse(JSON.stringify(ticket)),items:ticket.map(x=>x.qty+'x '+x.name).join('; ')};const idx=sales.findIndex(x=>x.refNo===rec.refNo);if(idx>=0)sales[idx]=rec;else sales.unshift(rec);localStorage.setItem('aw_sales',JSON.stringify(sales));syncCloud(rec);if(doPrint)window.print();return;}function oldCompleteSale(doPrint){if(!ticket.length){alert('Add items first.');return;}const t=calcTot(),rec={refNo:curRef,docType:document.getElementById('docType').value,date:new Date().toISOString(),cust:document.getElementById('custName').value||'Walk-in',phone:document.getElementById('custPhone').value||'',site:document.getElementById('custSite').value||'',disc:t.disc,mode:document.getElementById('payMode').value,ref:document.getElementById('payRef').value||'',total:t.grand,cart:JSON.parse(JSON.stringify(ticket)),items:ticket.map(x=>x.qty+'x '+x.name).join('; ')};const idx=sales.findIndex(x=>x.refNo===rec.refNo);if(idx>=0)sales[idx]=rec;else sales.unshift(rec);localStorage.setItem('aw_sales',JSON.stringify(sales));syncCloud(rec);if(doPrint)window.print();return;}function oldCompleteSale(doPrint){if(!ticket.length){alert('Add items first.');return;}const t=calcTot(),rec={date:new Date().toISOString(),cust:document.getElementById('custName').value||'Walk-in',phone:document.getElementById('custPhone').value||'',mode:document.getElementById('payMode').value,ref:document.getElementById('payRef').value||'',total:t.grand,items:ticket.map(x=>x.qty+'x '+x.name).join('; ')};sales.push(rec);localStorage.setItem('aw_sales',JSON.stringify(sales));document.getElementById('logCnt').innerText=sales.length;if(doPrint)window.print();}
-function waReceipt(){if(!ticket.length){alert('Add items first.');return;}completeSale(false);const t=calcTot();let ph=(document.getElementById('custPhone').value||'254726868990').replace(/\D/g,'');if(ph.startsWith('0'))ph='254'+ph.slice(1);const lines=['*ALJI WORKS LTD - RECEIPT / PROFORMA*','Ruiru & Eastern Bypass | Tel: +254726868990 / +254717422100','Customer: '+(document.getElementById('custName').value||'Walk-in'),'---'];ticket.forEach(x=>lines.push(x.qty+'x '+x.name+' = KES '+(x.qty*x.price).toLocaleString()));lines.push('---','*TOTAL: KES '+t.grand.toLocaleString()+'*','Payment: '+document.getElementById('payMode').value+' '+document.getElementById('payRef').value);window.open('https://wa.me/254'+ph+'?text='+encodeURIComponent(lines.join('\\n')),'_blank');}
+function waReceipt(){if(!ticket.length){alert('Add items first.');return;}completeSale(false);const t=calcTot();let ph=(document.getElementById('custPhone').value||'254726868990').replace(/\D/g,'');if(ph.startsWith('0'))ph='254'+ph.slice(1);const lines=['*ALJIWORKS LIMITED - RECEIPT / PROFORMA*','Ruiru & Eastern Bypass | Tel: +254726868990 / +254717422100','Customer: '+(document.getElementById('custName').value||'Walk-in'),'---'];ticket.forEach(x=>lines.push(x.qty+'x '+x.name+' = KES '+(x.qty*x.price).toLocaleString()));lines.push('---','*TOTAL: KES '+t.grand.toLocaleString()+'*','Payment: '+document.getElementById('payMode').value+' '+document.getElementById('payRef').value);window.open('https://wa.me/254'+ph+'?text='+encodeURIComponent(lines.join('\\n')),'_blank');}
 function exportCsv(){if(!sales.length){alert('No saved sales yet.');return;}const rows=['Date,Customer,Phone,PaymentMode,Ref,TotalKES,Items'].concat(sales.map(s=>`"${s.date}","${s.cust}","${s.phone}","${s.mode}","${s.ref}",${s.total},"${s.items}"`));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download='aljiworks-pos-sales.csv';a.click();}
 function clearTicket(){curRef='AW-RCP-'+Date.now().toString().slice(-6);curRef='AW-RCP-'+Date.now().toString().slice(-6);ticket=[];document.getElementById('discIn').value=0;document.getElementById('payRef').value='';drawTicket();}
 function showLog(){alert('Saved Counter Sales Today: '+sales.length+' | Total: KES '+sales.reduce((a,b)=>a+b.total,0).toLocaleString());}
