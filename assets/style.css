@@ -33,3 +33,16 @@ footer{padding-bottom:76px!important}
 @media(min-width:861px){.hdr-in{flex-wrap:nowrap!important;gap:12px!important}.site-header .nav{gap:13px!important;font-size:13.5px!important}.hdr-in a[href^='tel:']{white-space:nowrap;font-size:13px!important}.hdr-in .btn-red{white-space:nowrap;padding:8px 13px!important;font-size:13px!important}}
 .mob-callbar{display:none}@media(max-width:860px){.wa-float{display:none!important}.mob-callbar{display:grid!important;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:120;box-shadow:0 -3px 12px rgba(0,0,0,.2)}.mob-callbar a{padding:13px 8px;text-align:center;color:#fff;font-weight:800;font-size:14px;text-decoration:none}}
 .hdr-in{max-width:1320px!important;padding:12px 24px!important}.brand{gap:12px!important}.brand .badge{padding:10px 12px!important;font-size:16px!important;border-radius:10px!important}.site-header .nav a[href='/shop/']{background:#f0fdf4;color:#0f766e!important;padding:5px 11px;border-radius:99px;border:1px solid #bbf7d0}@media(min-width:861px){.site-header .nav{gap:18px!important;font-size:14px!important}.hdr-in .btn-teal,.hdr-in .btn-red{padding:9px 14px!important;font-size:13px!important;border-radius:8px!important;letter-spacing:.01em}}
+
+/* === TWO-TIER CORPORATE HEADER (v8) === */
+.top-strip{background:#0b2430;color:#e2e8f0;font-size:12px;padding:6px 0}
+.top-strip-in{max-width:1320px;margin:0 auto;padding:0 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.top-strip a{color:#38bdf8;text-decoration:none;font-weight:600}
+.site-header{background:#fff;border-bottom:1px solid #e2e8f0;box-shadow:0 2px 10px rgba(11,36,48,.05);position:sticky;top:0;z-index:90}
+.hdr-in{max-width:1320px!important;margin:0 auto;padding:14px 24px!important;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px!important;text-decoration:none}
+.brand .badge{background:linear-gradient(135deg,#13566f,#0b2430)!important;color:#fff;font-weight:900;font-size:16px!important;padding:11px 13px!important;border-radius:10px!important;letter-spacing:.04em}
+.site-header .nav a{color:#1e293b;font-weight:600;text-decoration:none;padding:6px 2px;border-bottom:2px solid transparent;transition:all .15s}
+.site-header .nav a:hover{color:#13566f;border-bottom-color:#13566f}
+.site-header .nav a[href='/shop/']{background:#f0fdf4;color:#0f766e!important;padding:6px 13px!important;border-radius:99px;border:1px solid #86efac!important;font-weight:700!important}
+@media(max-width:860px){.top-strip{display:none}}
