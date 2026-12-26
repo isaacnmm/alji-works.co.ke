@@ -1,20 +1,17 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const isProtected = url.pathname.startsWith("/pos") || url.pathname.startsWith("/api/pos");
-    if (isProtected) {
+    if (url.pathname === "/pos" || url.pathname.startsWith("/pos/") || url.pathname.startsWith("/api/pos")) {
       const auth = request.headers.get("Authorization") || "";
       if (auth !== "Basic " + btoa("admin:alji2027")) {
-        return new Response("Aljiworks Limited POS — Authentication Required", {
+        return new Response("ALJIWORKS LIMITED POS - Authentication Required", {
           status: 401,
-          headers: { "WWW-Authenticate": 'Basic realm="Aljiworks Limited POS"' }
+          headers: { "WWW-Authenticate": 'Basic realm="ALJIWORKS POS"', "Cache-Control": "no-store" }
         });
       }
     }
     if (url.pathname === "/api/pos") {
-      if (!env.POS_KV) {
-        return new Response(JSON.stringify({ ok: true, cloud: false, records: [] }), { headers: { "Content-Type": "application/json" } });
-      }
+      if (!env.POS_KV) return new Response(JSON.stringify({ ok: true, cloud: false, records: [] }), { headers: { "Content-Type": "application/json" } });
       if (request.method === "GET") {
         const raw = await env.POS_KV.get("sales_log");
         return new Response(JSON.stringify({ ok: true, cloud: true, records: raw ? JSON.parse(raw) : [] }), { headers: { "Content-Type": "application/json" } });
