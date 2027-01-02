@@ -76,12 +76,8 @@ img, svg, iframe, video {
   height: auto;
 }
 
-table {
-  display: block;
-  width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-}
+table { width: 100%; }
+@media (max-width: 768px) { table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; } }
 
 @media (max-width: 900px) {
   .container, [class*="container"], [class*="wrapper"] {
