@@ -912,7 +912,10 @@
         else if(sort==="name-asc"){ list.sort(function(a,b){ return a.dataset.name.localeCompare(b.dataset.name); }); }
         var matched=[], shown=0;
         list.forEach(function(c){
-          if((curTab==="all" || c.dataset.tab.split(" ").indexOf(curTab)!==-1) && (!q || c.dataset.name.indexOf(q)!==-1)){ matched.push(c); }
+          var tabs=(c.getAttribute("data-tab")||"").trim().split(/\s+/);
+          var okT=(curTab==="all" || tabs.indexOf(curTab)!==-1);
+          var okQ=(!q || (c.getAttribute("data-name")||"").indexOf(q)!==-1);
+          if(okT && okQ){ matched.push(c); }
         });
         grid.innerHTML="";
         matched.forEach(function(c,idx){
@@ -924,7 +927,7 @@
       document.querySelectorAll(".cat-link").forEach(function(btn){
         btn.addEventListener("click",function(){
           document.querySelectorAll(".cat-link").forEach(function(x){ x.classList.remove("active"); });
-          btn.classList.add("active"); curTab=btn.dataset.t;
+          btn.classList.add("active"); curTab=btn.getAttribute("data-t");
           var label=btn.querySelector("span").textContent;
           document.getElementById("mainHeading").textContent=label;
           document.getElementById("crumbCat").textContent=label;
