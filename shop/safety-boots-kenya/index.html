@@ -14,7 +14,7 @@
     .sb-cta-row{display:flex;flex-wrap:wrap;gap:12px}
     .sb-btn-call{background:#dc2626;color:#fff!important;padding:12px 18px;border-radius:8px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
     .sb-btn-wa{background:#16a34a;color:#fff!important;padding:12px 18px;border-radius:8px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
-    .sb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:18px;margin:22px 0}
+    .sb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:18px 0 28px}.sb-card{max-width:420px}
     .sb-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(15,23,42,.04);display:flex;flex-direction:column;justify-content:space-between}
     .sb-img{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;height:130px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
     .sb-badge{display:inline-block;background:#ccfbf1;color:#0f766e;font-size:11px;font-weight:800;padding:3px 9px;border-radius:4px;margin-bottom:8px}.bt-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}.bt-tab{background:#fff;border:1px solid #cbd5e1;color:#334155;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer}.bt-tab.active{background:#0d9488;border-color:#0d9488;color:#fff}
@@ -24,7 +24,7 @@
     .sb-card-btns a{text-align:center;padding:10px 8px;border-radius:7px;font-size:13px;font-weight:700;text-decoration:none}
     .sb-table{width:100%;border-collapse:collapse;margin:20px 0;background:#fff}
     .sb-table th,.sb-table td{border:1px solid #e2e8f0;padding:11px 12px;text-align:left;font-size:14px}
-    .sb-table th{background:#0f172a;color:#fff}
+    .sb-table th{background:#f1f5f9;color:#0f172a;font-weight:800}.sb-table a{color:#0f766e;font-weight:700;text-decoration:none}
   </style>
 </head>
 <body>
@@ -194,14 +194,17 @@
       </tbody>
     </table>
 
-    <div style="background:#fef3c7;border:2px solid #f59e0b;border-radius:12px;padding:20px;margin-top:24px;">
-      <h3 style="margin:0 0 8px;color:#0f172a;">Order Safety Boots Today &mdash; Same-Day Dispatch From Ruiru &amp; Nairobi</h3>
-      <p style="margin:0 0 14px;color:#334155;font-size:14.5px;">Visit <strong>SNN Plaza, Ruiru Town - Office Number F5-01 (Near Rafiki Bank Ruiru)</strong> or call/WhatsApp your size list (UK 6&ndash;12) for same-day boda/van delivery across Ruiru, Thika Rd, Nairobi &amp; nationwide courier. Corporate LPO &amp; eTIMS tax invoices available.</p>
-      <div class="sb-cta-row">
-        <a class="sb-btn-call" href="tel:+254726868990">&#9742; Call +254 726 868 990</a>
-        <a class="sb-btn-wa" href="https://wa.me/254726868990?text=Hello%20Aljiworks%2C%20I%20would%20like%20to%20order%20Safety%20Boots%20(Sizes%20%26%20Quote)" target="_blank" rel="noopener">&#128172; Order via WhatsApp</a>
-      </div>
-    </div>
+    <div style="background:#f8fafc;border:1px solid #cbd5e1;border-left:4px solid #0d9488;border-radius:12px;padding:20px;margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;align-items:center;">
+  <div>
+    <span style="background:#ccfbf1;color:#0f766e;font-size:11px;font-weight:800;padding:3px 8px;border-radius:4px;">RUIRU &amp; NAIROBI DISPATCH</span>
+    <h3 style="margin:8px 0 6px;color:#0f172a;font-size:1.15rem;">Order Safety Boots Today (Sizes UK 6&ndash;12)</h3>
+    <p style="margin:0;color:#475569;font-size:13.5px;line-height:1.5;"><strong>Office:</strong> SNN Plaza, Ruiru Town - Office Number F5-01 (Near Rafiki Bank Ruiru)<br><strong>Terms:</strong> M-Pesa / Cash on Delivery (under KES 15,000) &bull; Corporate LPO &amp; KRA eTIMS Invoice</p>
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;">
+    <a class="sb-btn-call" href="tel:+254726868990">&#9742; Call +254 726 868 990</a>
+    <a class="sb-btn-wa" href="https://wa.me." target="_blank" rel="noopener">&#128172; WhatsApp Order</a>
+  </div>
+</div>
   </div>
 <script>
 document.querySelectorAll(".bt-tab").forEach(function(b){
