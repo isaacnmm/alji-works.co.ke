@@ -64,3 +64,97 @@ img,svg,iframe,video{max-width:100%;height:auto}
   input,select,textarea{font-size:16px!important}
   footer{padding-bottom:78px!important}
 }
+
+/* === 2027 MOBILE-FIRST RESPONSIVE OVERRIDES === */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img, svg, iframe, video {
+  max-width: 100%;
+  height: auto;
+}
+
+table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 900px) {
+  .container, [class*="container"], [class*="wrapper"] {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    max-width: 100% !important;
+  }
+
+  .hero-grid, .hero-layout, .calculator-grid, .toolbox-grid,
+  .products-grid, .product-grid, .divisions-grid, .hubs-grid,
+  .footer-grid, .two-col, .three-col, .four-col {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .top-bar, .topbar, .announcement-bar {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    padding: 8px 12px !important;
+    text-align: center !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+  }
+
+  header nav, .navbar, .nav-inner {
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    padding: 10px 14px !important;
+  }
+
+  .nav-cta, .header-cta, .hero-actions, .hero-buttons {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 10px !important;
+  }
+
+  .nav-cta a, .header-cta a, .hero-actions a, .hero-buttons a,
+  .btn, button {
+    min-height: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  h1, .hero-title {
+    font-size: 1.65rem !important;
+    line-height: 1.25 !important;
+  }
+
+  h2 {
+    font-size: 1.35rem !important;
+    line-height: 1.3 !important;
+  }
+
+  select, input, textarea {
+    font-size: 16px !important;
+    min-height: 44px !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .whatsapp-float, a[href*="wa.me"] {
+    max-width: calc(100vw - 24px) !important;
+    font-size: 13.5px !important;
+    padding: 10px 14px !important;
+  }
+
+  body {
+    padding-bottom: 68px !important;
+  }
+}
