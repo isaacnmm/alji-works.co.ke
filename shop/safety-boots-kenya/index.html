@@ -17,7 +17,7 @@
     .sb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:18px;margin:22px 0}
     .sb-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(15,23,42,.04);display:flex;flex-direction:column;justify-content:space-between}
     .sb-img{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;height:130px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
-    .sb-badge{display:inline-block;background:#fef3c7;color:#92400e;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;margin-bottom:8px}
+    .sb-badge{display:inline-block;background:#ccfbf1;color:#0f766e;font-size:11px;font-weight:800;padding:3px 9px;border-radius:4px;margin-bottom:8px}.bt-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}.bt-tab{background:#fff;border:1px solid #cbd5e1;color:#334155;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer}.bt-tab.active{background:#0d9488;border-color:#0d9488;color:#fff}
     .sb-price{font-size:1.2rem;font-weight:800;color:#0f172a;margin:10px 0 4px}
     .sb-sub{font-size:12.5px;color:#64748b;margin-bottom:14px}
     .sb-card-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -46,10 +46,19 @@
     </div>
 
     <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:10px 14px;margin-bottom:20px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;color:#14532d;"><span><strong>&#10003; M-Pesa / Cash on Ruiru &amp; Nairobi Delivery</strong> (orders under KES 15,000 &bull; 50% deposit on 10+ pair bulk orders)</span><a href="/shop/ppe-catalogue/" style="color:#0f766e;font-weight:800;text-decoration:none;">Browse All 773+ PPE &amp; Workwear &rarr;</a></div>
-    <h2>All 6 Industrial Safety Boot Types Available for Same-Day Dispatch</h2>
+    <h2>Shop Safety Boots by Category</h2>
+<div class="bt-tabs" id="btTabs">
+  <button type="button" class="bt-tab active" data-c="all">All Boot Types (6)</button>
+  <button type="button" class="bt-tab" data-c="construction">Construction &amp; Steel-Toe</button>
+  <button type="button" class="bt-tab" data-c="gumboots">Waterproof PVC Gumboots</button>
+  <button type="button" class="bt-tab" data-c="electrical">18kV Electrical</button>
+  <button type="button" class="bt-tab" data-c="security">Security &amp; Rigger</button>
+  <button type="button" class="bt-tab" data-c="executive">Executive &amp; QS Shoes</button>
+  <button type="button" class="bt-tab" data-c="welding">Welding &amp; Foundry</button>
+</div>
     <div class="sb-grid">
 
-      <div class="sb-card">
+      <div class="sb-card" data-cat="construction">
         <div>
           <div class="sb-img">
             <svg width="140" height="95" viewBox="0 0 150 100" fill="none"><path d="M35 20h32v34l38 12c8 3 12 9 12 16v6H28V26c0-3 3-6 7-6z" fill="#1e293b"/><path d="M92 64c14 2 25 8 25 18H88V64h4z" fill="#94a3b8"/><rect x="25" y="84" width="95" height="8" rx="3" fill="#f59e0b"/></svg>
@@ -68,7 +77,7 @@
         </div>
       </div>
 
-      <div class="sb-card">
+      <div class="sb-card" data-cat="gumboots">
         <div>
           <div class="sb-img">
             <svg width="140" height="95" viewBox="0 0 150 100" fill="none"><path d="M36 10h30v48l38 11c8 2 12 8 12 15v4H30V16c0-3 3-6 6-6z" fill="#0f172a"/><path d="M92 67c14 2 24 7 24 17H88V67h4z" fill="#38bdf8"/><rect x="27" y="85" width="92" height="8" rx="3" fill="#eab308"/></svg>
@@ -87,7 +96,7 @@
         </div>
       </div>
 
-      <div class="sb-card">
+      <div class="sb-card" data-cat="electrical">
         <div>
           <div class="sb-img">
             <svg width="140" height="95" viewBox="0 0 150 100" fill="none"><path d="M35 20h32v34l38 12c8 3 12 9 12 16v6H28V26c0-3 3-6 7-6z" fill="#7c2d12"/><path d="M52 30l-8 16h10l-6 16 16-20H53l7-12h-8z" fill="#facc15"/><rect x="25" y="84" width="95" height="8" rx="3" fill="#dc2626"/></svg>
@@ -105,7 +114,7 @@
           </div>
         </div>
       </div>
-      <div class="sb-card">
+      <div class="sb-card" data-cat="security">
         <div>
           <div class="sb-img">
             <svg width="140" height="95" viewBox="0 0 150 100" fill="none"><path d="M34 14h34v42l37 11c8 2 12 8 12 15v6H28V20c0-3 3-6 6-6z" fill="#92400e"/><rect x="36" y="22" width="10" height="14" rx="2" fill="#f59e0b"/><rect x="25" y="84" width="95" height="8" rx="3" fill="#1e293b"/></svg>
@@ -124,7 +133,7 @@
         </div>
       </div>
 
-      <div class="sb-card">
+      <div class="sb-card" data-cat="executive">
         <div>
           <div class="sb-img">
             <svg width="140" height="95" viewBox="0 0 150 100" fill="none"><path d="M32 46h36l38 14c8 3 12 8 12 16v6H26V52c0-3 3-6 6-6z" fill="#0f172a"/><path d="M90 62c15 2 28 7 28 16H86V62h4z" fill="#64748b"/><rect x="24" y="82" width="96" height="7" rx="3" fill="#334155"/></svg>
@@ -143,7 +152,7 @@
         </div>
       </div>
 
-      <div class="sb-card">
+      <div class="sb-card" data-cat="welding">
         <div>
           <div class="sb-img">
             <svg width="140" height="95" viewBox="0 0 150 100" fill="none"><path d="M35 16h34v38l36 12c8 3 12 9 12 16v6H28V22c0-3 3-6 7-6z" fill="#451a03"/><path d="M56 26h18v28H56z" fill="#f97316"/><rect x="25" y="84" width="95" height="8" rx="3" fill="#dc2626"/></svg>
@@ -194,5 +203,17 @@
       </div>
     </div>
   </div>
+<script>
+document.querySelectorAll(".bt-tab").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll(".bt-tab").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active");
+    var c=b.getAttribute("data-c");
+    document.querySelectorAll(".sb-card").forEach(function(card){
+      card.style.display=(c==="all" || card.getAttribute("data-cat")===c)?"flex":"none";
+    });
+  });
+});
+</script>
 </body>
 </html>
